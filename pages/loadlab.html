@@ -72,7 +72,7 @@
     <h2>Why it falls off a cliff</h2>
     <p>Each request to the test route uses 20 ms of CPU and then waits 30 ms, like a call to a database. One CPU has 1,000 ms to give each second, so its ceiling is 1,000 / 20 = 50 requests a second.</p>
     <p>Up to 40, requests take the 50 ms they need and little else. At 50 the CPU has no slack left. Any overhead means work arrives faster than it finishes, so the queue grows for as long as the test runs.</p>
-    <p>That makes latency a poor early warning here: it looked the same at 40 as at 10. CPU use and requests in flight are the numbers to watch.</p>
+    <p>That makes latency a poor early warning here: it looked the same at 40 as at 10. CPU use and requests in flight are the numbers to watch. I wrote more about that in <a href="notes-latency-warning.html">a short note</a>.</p>
 
     <h2>What runs out first</h2>
     <p>A second step test, on 19 November, used the Compose limits of 1 CPU and 512 MiB and much heavier requests. Throughput levelled off at about 3 requests a second. p95 went from 0.2 s with one user to 2.7 s with 8 and 17.9 s with 32. The CPU sat at 100% while memory peaked at 131 MiB, so CPU goes first by a wide margin.</p>
@@ -109,7 +109,7 @@
     <p>All works © Mehul Srivastava</p>
   </footer>
   <script src="../js/menu.js?v=2"></script>
-  <script type="module">import { initTransitions } from "../js/transitions.js?v=3"; initTransitions();</script>
+  <script type="module">import { initTransitions } from "../js/transitions.js?v=4"; initTransitions();</script>
 </body>
 
 </html>

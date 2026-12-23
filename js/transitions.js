@@ -15,14 +15,6 @@ export function initTransitions() {
     });
     document.body.appendChild(overlay);
 
-    // Fade-in on page load (reveal from black)
-    overlay.style.opacity = '1';
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            overlay.style.opacity = '0';
-        });
-    });
-
     // Intercept internal link clicks for fade-out
     document.addEventListener('click', (e) => {
         const link = e.target.closest('a[href]');

@@ -19,17 +19,17 @@ function ease(t) {
 }
 
 // Two scroll phases:
-//   scrollProgress  0 → 1  the moon rises into the centre and the Coding/Creativity labels appear
-//   aboutProgress   0 → 1  About scrolls in and the moon slides out to sit on the right edge
-export function createScrollController(labelsEl, aboutEl) {
+//   scrollProgress  0 → 1  the moon rises into the centre and the Projects/Photography labels appear
+//   aboutProgress   0 → 1  the first section scrolls in and the moon slides out to sit on the right edge
+export function createScrollController(labelsEl, sectionEl) {
   const state = { scrollProgress: 0, aboutProgress: 0 };
 
   function onScroll() {
     const vh = window.innerHeight;
-    state.scrollProgress = clamp01((window.scrollY - vh * 0.15) / (vh * 0.6));
-    // Done by the time About's top is a quarter of the way up the screen
-    state.aboutProgress = aboutEl
-      ? clamp01((1 - aboutEl.getBoundingClientRect().top / vh) / 0.75)
+    state.scrollProgress = clamp01((window.scrollY - vh * 0.08) / (vh * 0.4));
+    // Done by the time the section's top is just past mid-screen, before its text meets the moon
+    state.aboutProgress = sectionEl
+      ? clamp01((1 - sectionEl.getBoundingClientRect().top / vh) / 0.4)
       : 0;
 
     labelsEl.classList.toggle('show', state.scrollProgress > 0.85 && state.aboutProgress < 0.2);

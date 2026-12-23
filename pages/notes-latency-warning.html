@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why latency didn't warn me before LoadLab collapsed | Mehul Srivastava</title>
+  <meta name="description" content="p95 latency was the same at 40 requests a second as at 10, then 11.5 seconds at 50. Why that happens, and what to watch instead.">
+  <link rel="canonical" href="https://mehulsri07.github.io/Portfolio-Moon/pages/notes-latency-warning.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:title" content="Why latency didn't warn me before LoadLab collapsed">
+  <meta property="og:description" content="p95 latency was the same at 40 requests a second as at 10, then 11.5 seconds at 50. Why that happens, and what to watch instead.">
+  <meta property="og:image" content="https://mehulsri07.github.io/Portfolio-Moon/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking first paint; text shows in a fallback face for a moment -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&family=Space+Mono&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&family=Space+Mono&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/pages.css?v=9" />
+  <link rel="stylesheet" href="../css/article.css?v=2" />
+</head>
+
+<body>
+
+  <div class="page-moon-wrap" aria-hidden="true"><img src="../assets/moon-disc.webp" alt="" class="page-moon" width="640" height="640" decoding="async"></div>
+
+  <nav class="nav" id="nav">
+    <a href="../index.html" class="back">
+      <span class="back-arrow">←</span> Mehul Srivastava
+    </a>
+    <div class="nav-links">
+      <a href="coding.html" class="nav-link active">Projects</a>
+      <a href="creativity.html" class="nav-link">Photography</a>
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="../index.html#contact" class="nav-link">Contact</a>
+      <a href="../Mehul_Resume_.pdf" download class="nav-link">Resume</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="coding.html">Projects</a><a href="creativity.html">Photography</a>
+    <a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a>
+    <a href="../Mehul_Resume_.pdf" download>Resume</a><a href="../index.html">Home</a>
+  </div>
+
+  <main class="article">
+    <p class="article-kind">Note · LoadLab · 23 December 2026</p>
+    <h1>Why latency didn't warn me before LoadLab collapsed</h1>
+    <p class="dek">p95 looked perfect right up to the step where everything fell over.</p>
+
+    <h2>What I saw</h2>
+    <p>I load-tested one container of <a href="loadlab.html">LoadLab</a>'s Go backend, limited to one CPU, for a minute at each step:</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Requests per second</th><th scope="col">p95 latency</th><th scope="col">CPU needed</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>56 ms</td><td>20%</td></tr>
+          <tr><td>20</td><td>55 ms</td><td>40%</td></tr>
+          <tr><td>30</td><td>54 ms</td><td>60%</td></tr>
+          <tr><td>40</td><td>54 ms</td><td>80%</td></tr>
+          <tr><td>50</td><td>11,492 ms</td><td>100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If I'd only watched p95, 40 requests a second would have looked as safe as 10. The last column is worked out, not measured: each request costs 20 ms of CPU, so 40 a second need 800 ms of every second.</p>
+
+    <h2>Why latency stays flat</h2>
+    <p>While there's CPU to spare, a new request mostly gets it straight away. It takes about 50 ms, 20 working and 30 waiting, however busy the last second was. Latency shows how long requests queue, and there's hardly a queue yet.</p>
+    <p>At 50 a second the work needs the whole CPU. Go's own overhead needs some too, so each second leaves a little work behind. The queue never drains, and every request waits behind all the ones before it.</p>
+
+    <h2>How the test hid it, too</h2>
+    <p>The kind of load matters. This test sent requests at a <strong>fixed rate</strong>, whether or not earlier ones had finished, which is how real visitors behave.</p>
+    <p>My other test used a <strong>fixed number of users</strong>, each waiting for a reply before asking again. When the server slows down, so do they. Throughput levelled off at about 3 requests a second and p95 climbed in steps, from 0.2 s with one user to 17.9 s with 32. That shows a limit exists, but not how suddenly real traffic would hit it.</p>
+    <p>In k6, the first kind is the <code>constant-arrival-rate</code> executor.</p>
+
+    <h2>What I'd watch instead</h2>
+    <ul>
+      <li><strong>CPU against its limit.</strong> It rises steadily with load, so it warns early. For a one-CPU container, this Prometheus query shows the share in use:</li>
+    </ul>
+<pre><code>rate(process_cpu_seconds_total[1m])</code></pre>
+    <ul>
+      <li><strong>Requests in flight.</strong> At 40 a second and about 50 ms each, roughly two are open at once. If that number keeps growing while traffic doesn't, a queue has started.</li>
+      <li><strong>Requests per container</strong>, against a measured limit. Here that's 40, so I'd add a second container well before it.</li>
+    </ul>
+    <p>I'd still alert on latency, because that's what users feel. It just tells you that you've already run out, not that you're about to.</p>
+
+    <h2>The rule I took from it</h2>
+    <p>Latency tells you about now. How full the system is tells you about next.</p>
+
+    <div class="article-end">
+      <a href="coding.html">All projects</a>
+      <a href="loadlab.html">LoadLab case study</a>
+      <a href="https://github.com/Mehulsri07/LoadLab" target="_blank" rel="noopener">LoadLab on GitHub</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>All works © Mehul Srivastava</p>
+  </footer>
+  <script src="../js/menu.js?v=2"></script>
+  <script type="module">import { initTransitions } from "../js/transitions.js?v=4"; initTransitions();</script>
+</body>
+
+</html>

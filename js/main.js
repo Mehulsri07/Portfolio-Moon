@@ -2,40 +2,25 @@
 window.addEventListener('error', e => console.error('Global Error:', e));
 window.addEventListener('unhandledrejection', e => console.error('Promise Error:', e));
 
-import { createScrollController, createAnimationLoop } from './animation.js?v=8';
+import { createScrollController, createAnimationLoop } from './animation.js?v=9';
 
 // Import visual effects
 import { initCursorTrail } from './cursor-trail.js?v=2';
 import { initHoverEffects } from './hover-effects.js?v=2';
-import { initTransitions } from './transitions.js?v=3';
+import { initTransitions } from './transitions.js?v=4';
 
 const canvas = document.getElementById('moon-canvas');
 const labels = document.getElementById('labels');
-const about = document.getElementById('about');
-const loadingEl = document.getElementById('moon-loading');
-const loadingFill = loadingEl?.querySelector('.moon-loading-fill');
-const loadingBar = loadingEl?.querySelector('.moon-loading-bar');
+const work = document.getElementById('work');
 
-// Navigation first: the Coding/Creativity labels must appear on scroll
+// Navigation first: the Projects/Photography labels must appear on scroll
 // even if Three.js, the CDN or WebGL fails below.
-const scrollState = createScrollController(labels, about);
+const scrollState = createScrollController(labels, work);
 
 // Initialize visual effects
 initCursorTrail();
 initHoverEffects();
 initTransitions();
-
-function setLoadingProgress(p) {
-  if (!loadingFill || !loadingBar) return;
-  const pct = Math.round(Math.min(100, Math.max(0, p * 100)));
-  loadingFill.style.transform = `scaleX(${pct / 100})`;
-  loadingBar.setAttribute('aria-valuenow', String(pct));
-}
-
-function finishLoading() {
-  loadingEl?.classList.add('done');
-  loadingEl?.setAttribute('aria-busy', 'false');
-}
 
 async function startMoon() {
   // Loaded lazily so a failed three.js download cannot take the page's links with it
@@ -70,19 +55,15 @@ async function startMoon() {
     bloomPass.setSize(window.innerWidth, window.innerHeight);
   });
 
-  loadingEl?.classList.remove('done');
-  loadingEl?.setAttribute('aria-busy', 'true');
-  setLoadingProgress(0);
-
   activeModel = await loadPortfolioModel(scene, 'moon', {
     renderer,
-    onProgress: setLoadingProgress,
   });
-
-  setLoadingProgress(1);
-
+  canvas.classList.add('ready');
 }
 
-startMoon()
-  .catch((err) => console.error('Moon scene failed to start:', err))
-  .finally(finishLoading);
+// The moon is decoration: let the page finish loading before fetching it
+function start() {
+  startMoon().catch((err) => console.error('Moon scene failed to start:', err));
+}
+if (document.readyState === 'complete') start();
+else window.addEventListener('load', start, { once: true });

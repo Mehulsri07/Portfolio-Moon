@@ -55,10 +55,6 @@ p {
   font-family: var(--serif);
   font-weight: 400;
   color: var(--text);
-  opacity: 0;
-  filter: blur(20px);
-  transform: translateY(10px);
-  animation: blurIn 2s forwards;
   text-shadow: 0 2px 18px rgba(226, 217, 198, 0.22);
 }
 
@@ -76,15 +72,6 @@ p {
 .welcome-line.cursive {
   font-style: italic;
   color: var(--cream);
-  animation-delay: .3s;
-}
-
-@keyframes blurIn {
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-  }
 }
 
 .hero-name {
@@ -96,8 +83,6 @@ p {
   letter-spacing: -0.01em;
   text-align: center;
   color: var(--text);
-  opacity: 0;
-  animation: blurIn 1.8s .6s forwards;
 }
 
 .hero-role {
@@ -108,8 +93,6 @@ p {
   font-size: .8rem;
   letter-spacing: .04em;
   color: var(--cream);
-  opacity: 0;
-  animation: blurIn 1.8s 1.1s forwards;
 }
 
 .hero-pitch {
@@ -122,8 +105,6 @@ p {
   line-height: 1.55;
   text-align: center;
   color: var(--text);
-  opacity: 0;
-  animation: blurIn 1.8s .9s forwards;
 }
 
 .hero-actions {
@@ -134,8 +115,6 @@ p {
   gap: .5rem 1.75rem;
   margin-top: 1.5rem;
   pointer-events: auto; /* #hero lets clicks through to the moon */
-  opacity: 0;
-  animation: blurIn 1.8s 1.2s forwards;
 }
 
 .hero-resume {
@@ -158,8 +137,6 @@ p {
 /* Sits in the flow under the role line so it stays above the moon */
 .hint {
   margin-top: 1.5rem;
-  opacity: 0;
-  animation: blurIn 1.6s 2s forwards; /* last to arrive, after the name and role */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -179,57 +156,8 @@ p {
   transform: rotate(45deg);
 }
 
-#moon-loading {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--bg);
-  transition: opacity .55s ease, visibility .55s ease;
-  pointer-events: none;
-}
-
-#moon-loading.done {
-  opacity: 0;
-  visibility: hidden;
-}
-
-.moon-loading-inner {
-  text-align: center;
-  max-width: 220px;
-}
-
-.moon-loading-label {
-  display: block;
-  font-family: var(--mono);
-  font-size: .8rem;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 14px;
-}
-
-.moon-loading-bar {
-  height: 2px;
-  background: rgba(255, 255, 255, .08);
-  border-radius: 1px;
-  overflow: hidden;
-}
-
-.moon-loading-fill {
-  height: 100%;
-  width: 100%;
-  transform: scaleX(0);
-  transform-origin: left;
-  background: linear-gradient(90deg, #5a6a82, #c4b89a);
-  border-radius: 1px;
-  transition: transform .15s ease;
-}
-
 #scroll-space {
-  height: 120vh;
+  height: 60vh;
 }
 
 #moon-canvas {
@@ -237,6 +165,11 @@ p {
   inset: 0;
   z-index: 2;
 }
+
+/* The page is readable straight away; the moon fades in behind it once loaded */
+#moon-canvas:not(.ready) { opacity: 0; }
+#moon-canvas.ready { animation: moonIn 1.4s ease; }
+@keyframes moonIn { from { opacity: 0; } }
 
 #labels {
   position: fixed;
@@ -375,22 +308,6 @@ body:has(.label.right:hover) .label.right {
   text-shadow: 0 0 10px rgba(255, 0, 255, 0.3), 0 0 20px rgba(0, 252, 237, 0.15);
 }
 
-/* ── Preloader ──────────────────────────────────────── */
-.preloader-moon {
-  margin: 0 auto 18px;
-  width: 60px;
-  height: 60px;
-}
-.preloader-arc {
-  animation: preloaderSpin 1.8s ease-in-out infinite;
-  transform-origin: center;
-}
-@keyframes preloaderSpin {
-  0% { stroke-dashoffset: 150.8; transform: rotate(0deg); }
-  50% { stroke-dashoffset: 40; }
-  100% { stroke-dashoffset: 150.8; transform: rotate(360deg); }
-}
-
 /* ── Site Nav (always visible, top right over the sky) ── */
 #site-nav {
   position: fixed;
@@ -403,6 +320,18 @@ body:has(.label.right:hover) .label.right {
   border-radius: 999px;
   background: rgba(9, 9, 33, 0.72); /* stays readable when the parked moon sits behind it */
 }
+/* Text scrolling up fades out before it reaches the menu */
+#site-nav::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: 96px;
+  z-index: -1;
+  background: linear-gradient(#030210 62%, transparent); /* the sky as the canvas draws it */
+  opacity: 0;
+  pointer-events: none;
+}
+body:has(#moon-canvas.ready) #site-nav::before { opacity: 1; }
 .site-link {
   display: inline-flex;
   align-items: center;
@@ -593,17 +522,7 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .welcome-line,
-  .hero-name,
-  .hero-pitch,
-  .hero-role,
-  .hero-actions,
-  .hint {
-    animation: none;
-    opacity: 1;
-    filter: none;
-    transform: none;
-  }
+  #moon-canvas.ready { animation: none; }
   #cursor-trail-canvas,
   .hover-bg {
     display: none;
@@ -635,8 +554,75 @@ html {
   color: var(--text);
 }
 
-#about {
-  padding-top: 22vh;
+#work {
+  padding-top: 20vh;
+}
+
+.work-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 4.6vw, 3.8rem);
+  line-height: 1.02;
+  color: var(--cream);
+}
+
+.work-card {
+  position: relative; /* the title's link covers the whole card */
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.75rem 0;
+  border-bottom: 1px solid rgba(226, 217, 198, 0.18);
+}
+
+.work-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px rgba(226, 217, 198, 0.2);
+}
+
+.work-card h3 {
+  font-weight: 500;
+  font-size: 1.2rem;
+}
+
+.work-card h3 a {
+  color: var(--text);
+  text-decoration: underline;
+  text-decoration-color: rgba(226, 217, 198, 0.35);
+  text-underline-offset: 0.3em;
+}
+
+.work-card h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.work-card:hover h3 a {
+  color: var(--cream);
+  text-decoration-color: var(--cream);
+}
+
+.work-card p {
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.6;
+  color: rgba(248, 248, 250, 0.82);
+}
+
+.work-card .work-fact {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--cream);
+}
+
+#work .about-cta {
+  margin-top: 2rem;
 }
 
 .about-intro {
@@ -969,8 +955,12 @@ html {
     margin: 0 1.5rem;
     padding: 12vh 0 8vh;
   }
-  #about {
+  #work {
     padding-top: 14vh;
+  }
+  .work-card {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
   .about-intro {
     flex-direction: column;

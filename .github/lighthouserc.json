@@ -8,7 +8,8 @@
         "http://localhost/pages/stratafield.html",
         "http://localhost/pages/loadlab.html",
         "http://localhost/pages/creativity.html",
-        "http://localhost/pages/notes-grafana-subpath.html"
+        "http://localhost/pages/notes-grafana-subpath.html",
+        "http://localhost/pages/notes-latency-warning.html"
       ],
       "numberOfRuns": 1
     },

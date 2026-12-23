@@ -144,6 +144,22 @@
       cursor: default;
     }
 
+    .project-card { scroll-margin-top: 6rem; }
+    .project-card.has-shot {
+      grid-template-columns: 260px 1fr;
+      gap: 1rem 2rem;
+      align-items: start;
+    }
+    .has-shot .card-actions { grid-column: 2; }
+    .card-thumb {
+      display: block;
+      grid-row: span 2;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 0 1px var(--border);
+    }
+
     .project-card:hover {
       background: var(--surface);
     }
@@ -324,7 +340,9 @@
     @media (max-width: 768px) {
       .hero { padding: 8rem 1.5rem 2.5rem; }
       .section-divider, .projects-section { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .project-card { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
+      .project-card, .project-card.has-shot { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
+      .has-shot .card-actions { grid-column: auto; }
+      .card-thumb { grid-row: auto; }
       .card-actions { align-self: flex-start; }
       h1 { font-size: 2.2rem; }
     }
@@ -374,7 +392,8 @@
   <section class="projects-section">
     <div class="projects-grid" id="projects-grid">
 
-      <article class="project-card">
+      <article class="project-card has-shot" id="stratafield">
+        <img class="card-thumb" src="../Images/projects/stratafield-home-thumb.webp" alt="StrataField's home screen with borewell records and water levels" width="640" height="400" loading="lazy" decoding="async">
         <div class="card-body">
           <div class="card-meta">
             <span><span class="lang-dot lang-ts"></span>TypeScript</span>
@@ -418,7 +437,8 @@
         </div>
       </article>
 
-      <article class="project-card">
+      <article class="project-card has-shot" id="loadlab">
+        <img class="card-thumb" src="../Images/projects/loadlab-latency.svg" alt="Bar chart: p95 latency stays near 55 ms from 10 to 40 requests a second, then jumps to 11.5 seconds at 50" width="640" height="400" loading="lazy" decoding="async">
         <div class="card-body">
           <div class="card-meta">
             <span><span class="lang-dot lang-go"></span>Go</span>
@@ -447,7 +467,8 @@
         </div>
       </article>
 
-      <article class="project-card">
+      <article class="project-card has-shot" id="intelliops">
+        <img class="card-thumb" src="../Images/projects/intelliops-overview-thumb.webp" alt="IntelliOps overview screen: the incident pipeline and Prometheus signals" width="640" height="400" loading="lazy" decoding="async">
         <div class="card-body">
           <div class="card-meta">
             <span><span class="lang-dot lang-py"></span>Python</span>
@@ -596,6 +617,17 @@
 
       <article class="project-card">
         <div class="card-body">
+          <div class="card-meta"><span>LoadLab · 23 Dec 2026</span></div>
+          <h2>Why latency didn't warn me before LoadLab collapsed</h2>
+          <p>p95 was the same at 40 requests a second as at 10. At 50 it was 11.5 seconds. What to watch instead.</p>
+        </div>
+        <div class="card-actions">
+          <a href="notes-latency-warning.html" class="card-link">Read <span class="link-arrow">→</span></a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="card-body">
           <div class="card-meta"><span>LoadLab · 24 Jun 2026</span></div>
           <h2>Fixing a Grafana redirect loop behind an Nginx sub-path</h2>
           <p>One trailing path in <code>proxy_pass</code> sent Grafana and Nginx round in circles, and the rule that fixes it.</p>
@@ -666,7 +698,7 @@
 
   <script src="../js/releases.js?v=1" defer></script>
   <script src="../js/menu.js?v=2"></script>
-  <script type="module">import { initTransitions } from "../js/transitions.js?v=3"; initTransitions();</script>
+  <script type="module">import { initTransitions } from "../js/transitions.js?v=4"; initTransitions();</script>
 </body>
 
 </html>

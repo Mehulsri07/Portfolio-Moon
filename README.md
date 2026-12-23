@@ -1,6 +1,6 @@
 # Portfolio-Moon 🌙
 
-My personal portfolio: a 3D moon landing page that splits into two tracks, one for engineering work and one for creative work.
+My portfolio for DevOps and SRE roles: selected projects, case studies and notes behind a 3D moon, plus a photography gallery.
 
 **Live site:** [mehulsri07.github.io/Portfolio-Moon](https://mehulsri07.github.io/Portfolio-Moon/)
 
@@ -9,8 +9,9 @@ My personal portfolio: a 3D moon landing page that splits into two tracks, one f
 ## 🚀 Features
 
 - **3D moon landing:** a Three.js scene with a lit, textured moon model (glTF) over a field of stars.
-- **Two tracks:** hover the coding side for a Matrix-style digital rain effect, or the creative side for the art portfolio. Each leads to its own page.
-- **Pages:** the landing page scrolls on into About (laid out like the resume) and Contact while the moon parks on the right edge; coding projects and the photo gallery have their own pages, with animated page transitions.
+- **Home page:** what I'm looking for, three selected projects, About and Contact, while the moon parks on the right edge. The text shows first; the moon loads after it.
+- **Projects, case studies and notes:** StrataField and LoadLab have full write-ups, with short technical notes alongside.
+- **Site checks:** every push checks links and runs Lighthouse audits.
 - **Automated image pipeline:** a GitHub Actions workflow converts new gallery photos to WebP whenever `Images/Portfolio_Creativity/` or `data/photos.json` changes.
 
 ---
@@ -29,14 +30,15 @@ My personal portfolio: a 3D moon landing page that splits into two tracks, one f
 ```text
 Portfolio-Moon/
 ├── index.html            # 3D moon landing page
-├── pages/                # coding, creativity (about/contact redirect to the landing page)
-├── js/                   # Three.js scene, starfield, loader, hover effects, transitions
+├── pages/                # projects, case studies, notes, photography (about/contact redirect home)
+├── js/                   # Three.js scene, starfield, hover effects, transitions
+├── resume/               # LaTeX source for Mehul_Resume_.pdf
 ├── css/                  # style.css (landing), pages.css (shared by sub-pages)
 ├── assets/               # Moon model (.glb), texture, favicon
 ├── Images/               # Profile picture and creative portfolio photos
 ├── data/photos.json      # Gallery metadata
 ├── scripts/              # convert_images.py (JPG to WebP)
-└── .github/workflows/    # convert-images.yml
+└── .github/workflows/    # convert-images.yml, site-checks.yml
 ```
 
 ---

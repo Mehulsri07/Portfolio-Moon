@@ -56,10 +56,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Preload the moon model so it's ready when user scrolls -->
-  <link rel="preload" href="./assets/models/moon_slim.glb" as="fetch" crossorigin>
-
-  <link rel="stylesheet" href="./css/style.css?v=27" />
+  <link rel="stylesheet" href="./css/style.css?v=28" />
   <!-- Fonts load without blocking first paint; text shows in a fallback face for a moment -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Space+Mono&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&family=Space+Mono&display=swap"></noscript>
@@ -74,33 +71,10 @@
   </script>
 
   <script src="./js/menu.js?v=2" defer></script>
-  <script type="module" src="./js/main.js?v=34"></script>
+  <script type="module" src="./js/main.js?v=35"></script>
 </head>
 
 <body>
-
-  <!-- Preloader -->
-  <div id="moon-loading" class="done" aria-busy="false">
-    <div class="moon-loading-inner">
-      <div class="preloader-moon">
-        <svg viewBox="0 0 60 60" width="60" height="60">
-          <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(200,184,255,0.15)" stroke-width="1"/>
-          <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(200,184,255,0.5)" stroke-width="1"
-                  stroke-dasharray="150.8" stroke-dashoffset="150.8" stroke-linecap="round"
-                  class="preloader-arc"/>
-          <circle cx="30" cy="30" r="8" fill="rgba(200,184,255,0.08)"/>
-          <circle cx="26" cy="27" r="2" fill="rgba(200,184,255,0.06)"/>
-          <circle cx="35" cy="33" r="1.5" fill="rgba(200,184,255,0.05)"/>
-        </svg>
-      </div>
-      <span class="moon-loading-label" aria-hidden="true">Entering orbit</span>
-      <div class="moon-loading-bar" role="progressbar" aria-label="Loading the moon" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <div class="moon-loading-fill"></div>
-      </div>
-    </div>
-  </div>
-
-
 
   <section id="hero">
     <p class="welcome"><span class="welcome-line cursive">Open to DevOps and SRE roles</span></p>
@@ -116,8 +90,41 @@
 
   <div id="scroll-space"></div>
 
-  <!-- About + Contact: the moon parks on the right edge while these scroll by on the left -->
+  <!-- Work, About, Contact: the moon parks on the right edge while these scroll by on the left -->
   <main id="sections">
+    <section id="work" class="panel" aria-labelledby="work-title">
+      <h2 id="work-title" class="work-title">Selected work</h2>
+
+      <article class="work-card">
+        <img src="Images/projects/stratafield-home-thumb.webp" alt="StrataField's home screen with borewell records and water levels" width="640" height="400" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="pages/stratafield.html">StrataField</a></h3>
+          <p class="work-fact">17 releases · installer cut from 134 MB to 6.4 MB</p>
+          <p>An offline Windows app my family's drilling business uses every day to record borewells. It updates itself with signed builds, and every installer is tested before release.</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <img src="Images/projects/loadlab-latency.svg" alt="Bar chart: p95 latency stays near 55 ms from 10 to 40 requests a second, then jumps to 11.5 seconds at 50" width="640" height="400" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="pages/loadlab.html">LoadLab</a></h3>
+          <p class="work-fact">40 requests/s at 54 ms p95 · 11.5 s at 50</p>
+          <p>A Go service behind Nginx, with Prometheus and Grafana, load-tested until it broke. The case study explains what ran out first, and why.</p>
+        </div>
+      </article>
+
+      <article class="work-card">
+        <img src="Images/projects/intelliops-overview-thumb.webp" alt="IntelliOps overview screen: the incident pipeline and Prometheus signals" width="640" height="400" loading="lazy" decoding="async">
+        <div>
+          <h3><a href="pages/coding.html#intelliops">IntelliOps</a></h3>
+          <p class="work-fact">My part: CI/CD, Kafka event bus, Helm chart</p>
+          <p>A Deloitte team capstone that groups alerts, finds the likely cause and, once a person approves, fixes the problem on Kubernetes.</p>
+        </div>
+      </article>
+
+      <a class="about-cta" href="pages/coding.html">All projects</a>
+    </section>
+
     <section id="about" class="panel" aria-labelledby="about-title">
       <header class="about-intro">
         <img src="Images/pfp/headshot.webp" alt="Portrait of Mehul Srivastava" class="about-photo" width="136" height="136" loading="lazy" decoding="async">
@@ -128,24 +135,27 @@
         </div>
       </header>
 
-      <p class="about-lead">I'm a final-year Computer Science (AI/ML) student looking for DevOps and SRE roles. I work hands-on with Docker, GitHub Actions, AWS EC2 and Prometheus/Grafana, and I maintain a desktop app, 17 releases so far, that my family's drilling business uses every day. Away from the terminal, I photograph events: 75+ assignments as head of coverage at Aperture.</p>
+      <p class="about-lead">I like finding out how systems break, then making them harder to break. My family's drilling business runs on an app I maintain, so backups, safe updates and tested releases matter every day. LoadLab and IntelliOps take the same thinking to servers and Kubernetes.</p>
 
       <div class="about-actions">
-        <a class="about-cta" href="pages/coding.html">See my projects</a>
-        <p class="about-links">
-          <a href="pages/creativity.html">Photography</a>
-          <a href="Mehul_Resume_.pdf" download>Resume (PDF)</a>
-        </p>
+        <a class="about-cta" href="Mehul_Resume_.pdf" download>Resume (PDF)</a>
       </div>
 
-      <section class="cv-section" aria-labelledby="cv-education">
-        <h3 id="cv-education">Education</h3>
-        <div class="cv-body">
-          <article class="cv-entry">
-            <div class="cv-row"><h4>Manipal University Jaipur</h4><span class="cv-when">2023 – 2027</span></div>
-            <div class="cv-row"><p class="cv-role">B.Tech, Computer Science &amp; Engineering (AI/ML)</p><span class="cv-where">Jaipur, India</span></div>
-            <p class="cv-note">Coursework in Operating Systems, Computer Networks, DBMS, Algorithms, AI/ML and NLP.</p>
-          </article>
+      <section class="cv-section" aria-labelledby="cv-skills">
+        <h3 id="cv-skills">Toolkit</h3>
+        <div class="cv-body cv-skills">
+          <div class="skill-group">
+            <h4>Cloud &amp; DevOps</h4>
+            <ul><li>AWS EC2</li><li>Lambda</li><li>API Gateway</li><li>DynamoDB</li><li>S3 + CloudFront</li><li>AWS SAM</li><li>Systems Manager</li><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>GHCR</li><li>Kubernetes (kind)</li><li>Helm</li><li>Nginx</li><li>Linux</li></ul>
+          </div>
+          <div class="skill-group">
+            <h4>Observability &amp; Testing</h4>
+            <ul><li>Prometheus</li><li>Grafana</li><li>Node Exporter</li><li>k6</li></ul>
+          </div>
+          <div class="skill-group">
+            <h4>Languages, Frameworks &amp; Data</h4>
+            <ul><li>Python</li><li>Go</li><li>TypeScript</li><li>SQL</li><li>Bash</li><li>Rust (Tauri)</li><li>React</li><li>Tauri</li><li>PostgreSQL</li><li>SQLite</li><li>TensorFlow/Keras</li><li>Leaflet</li><li>Google Earth Engine</li></ul>
+          </div>
         </div>
       </section>
 
@@ -165,13 +175,13 @@
         </div>
       </section>
 
-      <section class="cv-section" aria-labelledby="cv-leadership">
-        <h3 id="cv-leadership">Leadership</h3>
+      <section class="cv-section" aria-labelledby="cv-education">
+        <h3 id="cv-education">Education</h3>
         <div class="cv-body">
           <article class="cv-entry">
-            <div class="cv-row"><h4>Aperture Digital Arts Society</h4><span class="cv-when">May 2025 – May 2026</span></div>
-            <div class="cv-row"><p class="cv-role">Head of Coverage Photography</p><span class="cv-where">Manipal University Jaipur</span></div>
-            <p class="cv-note">Led the photography team across 75+ event assignments, including CEO Conclave, Manipal Marathon, Oneiros and TechIdeate, managing coverage, delivery timelines and membership drives.</p>
+            <div class="cv-row"><h4>Manipal University Jaipur</h4><span class="cv-when">2023 – 2027</span></div>
+            <div class="cv-row"><p class="cv-role">B.Tech, Computer Science &amp; Engineering (AI/ML)</p><span class="cv-where">Jaipur, India</span></div>
+            <p class="cv-note">Coursework in Operating Systems, Computer Networks, DBMS, Algorithms, AI/ML and NLP.</p>
           </article>
         </div>
       </section>
@@ -187,33 +197,25 @@
         </div>
       </section>
 
-      <section class="cv-section" aria-labelledby="cv-skills">
-        <h3 id="cv-skills">Toolkit</h3>
-        <div class="cv-body cv-skills">
-          <div class="skill-group">
-            <h4>Cloud &amp; DevOps</h4>
-            <ul><li>AWS EC2</li><li>Lambda</li><li>API Gateway</li><li>DynamoDB</li><li>S3 + CloudFront</li><li>AWS SAM</li><li>Systems Manager</li><li>Docker</li><li>Docker Compose</li><li>GitHub Actions</li><li>GHCR</li><li>Kubernetes (kind)</li><li>Helm</li><li>Nginx</li><li>Linux</li></ul>
-          </div>
-          <div class="skill-group">
-            <h4>Observability &amp; Testing</h4>
-            <ul><li>Prometheus</li><li>Grafana</li><li>Node Exporter</li><li>k6</li></ul>
-          </div>
-          <div class="skill-group">
-            <h4>Languages, Frameworks &amp; Data</h4>
-            <ul><li>Python</li><li>Go</li><li>TypeScript</li><li>SQL</li><li>Bash</li><li>Rust (Tauri)</li><li>React</li><li>Tauri</li><li>PostgreSQL</li><li>SQLite</li><li>TensorFlow/Keras</li><li>Leaflet</li><li>Google Earth Engine</li></ul>
-          </div>
+      <section class="cv-section" aria-labelledby="cv-leadership">
+        <h3 id="cv-leadership">Leadership</h3>
+        <div class="cv-body">
+          <article class="cv-entry">
+            <div class="cv-row"><h4>Aperture Digital Arts Society</h4><span class="cv-when">May 2025 – May 2026</span></div>
+            <div class="cv-row"><p class="cv-role">Head of Coverage Photography</p><span class="cv-where">Manipal University Jaipur</span></div>
+            <p class="cv-note">Led the photography team across 75+ event assignments, including CEO Conclave, Manipal Marathon, Oneiros and TechIdeate, managing coverage, delivery timelines and membership drives.</p>
+          </article>
         </div>
       </section>
     </section>
 
     <section id="contact" class="panel" aria-labelledby="contact-title">
       <h2 id="contact-title" class="contact-title">Let's talk.</h2>
-      <p class="contact-lede">I'm looking for DevOps and SRE roles. I'm also up for photography work, a collaboration, or just a hello.</p>
+      <p class="contact-lede">I'm looking for DevOps and SRE roles, and I graduate in 2027. I'm happy to walk you through any of these projects.</p>
       <a class="contact-email" href="mailto:meulsri.0701@gmail.com">meulsri.0701@gmail.com</a>
       <ul class="contact-links">
         <li><a href="https://www.linkedin.com/in/mehul-sri/" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/Mehulsri07" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="https://www.instagram.com/mehul_sri_07/" target="_blank" rel="noopener">Instagram</a></li>
         <li><a href="Mehul_Resume_.pdf" download>Resume (PDF)</a></li>
       </ul>
     </section>
@@ -232,8 +234,8 @@
   </div>
 
   <div id="labels">
-    <a href="pages/coding.html" class="label left">Coding</a>
-    <a href="pages/creativity.html" class="label right">Creativity</a>
+    <a href="pages/coding.html" class="label left">Projects</a>
+    <a href="pages/creativity.html" class="label right">Photography</a>
   </div>
 
   <!-- Always-visible nav for sub-pages -->
