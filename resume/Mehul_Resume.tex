@@ -98,7 +98,7 @@
  \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
      \textbf{Languages}{: Python, Go, TypeScript, SQL, Bash, Rust (Tauri backend)} \\
-     \textbf{Cloud}{: AWS (EC2, Lambda, API Gateway, DynamoDB, S3, CloudFront, EventBridge, Polly, SAM)} \\
+     \textbf{Cloud}{: AWS (EC2, Systems Manager)} \\
      \textbf{DevOps}{: Docker, Docker Compose, Kubernetes (kind, kubectl), Helm, GitHub Actions, GHCR, Nginx, Linux (Ubuntu)} \\
      \textbf{Observability \& Testing}{: Prometheus, Grafana, Node Exporter, k6, pytest} \\
      \textbf{Frameworks \& Data}{: React, Tauri, SQLite, PostgreSQL, Kafka, TensorFlow/Keras, Leaflet, Google Earth Engine}
@@ -115,13 +115,6 @@
         \resumeItem{Built and shipped a Windows desktop app that a drilling business uses daily to record \textbf{$\sim$500 borewells across 10 years} (soil layers, pipes, water levels, site photos), with an offline city map of water depths and geological cross-sections.}
         \resumeItem{Rebuilt the original Electron app on Tauri 2, cutting the installer from \textbf{134 MB to under 7 MB}, and replaced sql.js with native SQLite (schema migrations, edit history, recycle bin, daily backups) that imports the old app's data automatically.}
         \resumeItem{Set up GitHub Actions CI (typecheck, lint, unit tests, Windows end-to-end test, clean-machine installer test); tagged releases publish \textbf{signed builds} that installed copies auto-update from.}
-      \resumeItemListEnd
-
-    \resumeProjectHeading
-      {\textbf{\href{https://github.com/Mehulsri07/heat-shift-bot}{Off the Heat}} -- Heat-Safety Shift Planner $|$ \emph{AWS SAM, Lambda, DynamoDB, CloudFront}}{AWS hackathon, team project}
-      \resumeItemListStart
-        \resumeItem{Defined the whole backend as infrastructure as code with AWS SAM: an API Gateway + Lambda API on DynamoDB, plus an EventBridge-scheduled planner Lambda that scores each shift hour from the weather forecast and turns the plan into a Hindi voice note with Polly.}
-        \resumeItem{Served the React/Capacitor app from S3 behind CloudFront (origin access control); set up pull-request CI with a protected main branch, and replaced an LLM planner with deterministic, pytest-tested rules so the same weather always gives the same plan.}
       \resumeItemListEnd
 
     \resumeProjectHeading
