@@ -16,7 +16,7 @@ TEXT = (248, 248, 250)           # --text
 CREAM = (226, 217, 198)          # --cream
 
 NAME = "Mehul Srivastava"
-ROLE = "DevOps & SRE  ·  Event photography"
+ROLE = "DevOps & SRE  ·  Graduating 2027"
 FONT_NAME = "C:/Windows/Fonts/GARA.TTF"
 FONT_ROLE = "C:/Windows/Fonts/consola.ttf"
 

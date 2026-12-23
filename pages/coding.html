@@ -359,7 +359,7 @@
   <!-- Hero -->
   <section class="hero" id="hero">
     <h1>Things I've <em>shipped</em><br>and run.</h1>
-    <p class="subtitle">Final-year CS (AI/ML) student working towards DevOps and SRE roles: a released desktop
+    <p class="subtitle">Final-year CS (AI/ML) student looking for DevOps and SRE roles: a released desktop
       app, CI/CD pipelines, and load-tested, monitored services on AWS. Source for all of it is on
       <a class="subtitle-link" href="https://github.com/Mehulsri07" target="_blank" rel="noopener">GitHub</a>.</p>
 
@@ -425,14 +425,14 @@
             <span>AWS EC2</span>
           </div>
           <h2>LoadLab</h2>
-          <div class="card-fact">Go behind Nginx on EC2 · Prometheus and Grafana · three k6 load profiles</div>
+          <div class="card-fact">Measured: 40 rps per container at 54 ms p95, then 11.5 s at 50 rps</div>
           <p>A load-testing and observability sandbox built to fail on purpose: Nginx in front of a Go backend with
             deliberately CPU- and memory-heavy routes, scraped by Prometheus and visualised in Grafana.</p>
 
           <div class="project-details">
             <div class="details-content">
               <h3>Implementation</h3>
-              <p>Deployed as a Docker Compose stack on EC2, with the backend rewritten from Node.js to Go. Low, medium and high k6 load profiles show where p95 latency climbs and which resource saturates first. Fixed a Grafana redirect loop behind the Nginx sub-path proxy by keeping the <code>/grafana/</code> prefix in <code>proxy_pass</code>.</p>
+              <p>Deployed as a Docker Compose stack on EC2, with the backend rewritten from Node.js to Go. A k6 step test found the breaking point: one CPU holds 40 requests a second at 54 ms p95, and at 50 it falls over. CPU saturates well before memory. Fixed a Grafana redirect loop behind the Nginx sub-path proxy by keeping the <code>/grafana/</code> prefix in <code>proxy_pass</code>.</p>
               <h3>Tech Stack</h3>
               <p>Go, Nginx, Docker Compose, Prometheus, Node Exporter, Grafana, k6, AWS EC2</p>
             </div>
@@ -440,6 +440,8 @@
         </div>
         <div class="card-actions">
           <button class="btn-toggle-details" aria-expanded="false">Details</button>
+          <a href="loadlab.html" class="card-link">Case study
+            <span class="link-arrow">→</span></a>
           <a href="https://github.com/Mehulsri07/LoadLab" target="_blank" rel="noopener" class="card-link">Source
             <span class="link-arrow">↗</span></a>
         </div>
@@ -478,7 +480,38 @@
         </div>
         <div class="card-actions">
           <button class="btn-toggle-details" aria-expanded="false">Details</button>
-          <a href="https://github.com/Mehulsri07/intelliops" target="_blank" rel="noopener" class="card-link">Source
+          <a href="https://github.com/CodexManvik/intelliops/pulls?q=is%3Apr+is%3Amerged+author%3AMehulsri07" target="_blank" rel="noopener" class="card-link">My merged PRs
+            <span class="link-arrow">↗</span></a>
+          <a href="https://github.com/CodexManvik/intelliops" target="_blank" rel="noopener" class="card-link">Source
+            <span class="link-arrow">↗</span></a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="card-body">
+          <div class="card-meta">
+            <span><span class="lang-dot lang-py"></span>Python</span>
+            <span>AWS serverless · hackathon team project</span>
+          </div>
+          <h2>Off the Heat</h2>
+          <div class="card-fact">My part: AWS infrastructure, API, CI and the first app screens</div>
+          <p>Tells a construction supervisor which hours are safe for outdoor work in extreme heat, and turns the plan
+            into a Hindi voice note for the crew. Built for the WeMakeDevs x AWS hackathon.</p>
+
+          <div class="project-details">
+            <div class="details-content">
+              <h3>Implementation</h3>
+              <p>The backend is defined in AWS SAM: API Gateway and Lambda on DynamoDB, plus a planner Lambda run by EventBridge Scheduler that scores each shift hour from the forecast and has Polly read out the plan. The app is served from S3 through CloudFront. The rules are plain, tested Python, so the same weather always gives the same plan, and every change goes through pull-request CI.</p>
+              <h3>Tech Stack</h3>
+              <p>Python, AWS SAM, Lambda, API Gateway, DynamoDB, EventBridge, Polly, S3, CloudFront, React, TypeScript</p>
+            </div>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-toggle-details" aria-expanded="false">Details</button>
+          <a href="https://d1gu9h8j3658ef.cloudfront.net" target="_blank" rel="noopener" class="card-link">Live app
+            <span class="link-arrow">↗</span></a>
+          <a href="https://github.com/Mehulsri07/heat-shift-bot" target="_blank" rel="noopener" class="card-link">Source
             <span class="link-arrow">↗</span></a>
         </div>
       </article>

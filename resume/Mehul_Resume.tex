@@ -1,0 +1,171 @@
+%-------------------------------------------------------------------------
+% Mehul Srivastava - Resume, DevOps/SRE version (Jake Gutierrez's template)
+% Compile with Tectonic or pdfLaTeX; copy the PDF to ../Mehul_Resume_.pdf.
+% LoadLab numbers: k6 step test run 2026-11-19 on local Docker with the compose limits.
+%-------------------------------------------------------------------------
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{iftex}
+\ifPDFTeX\input{glyphtounicode}\fi
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.6in}
+\addtolength{\textheight}{1.2in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-5pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\ifPDFTeX\pdfgentounicode=1\fi
+
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-2pt}}}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \small #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Mehul Srivastava} \\ \vspace{1pt}
+    \small +91 9936073336 $|$
+    \href{mailto:meulsri.0701@gmail.com}{\underline{meulsri.0701@gmail.com}} $|$
+    \href{https://linkedin.com/in/mehul-sri}{\underline{linkedin.com/in/mehul-sri}} $|$
+    \href{https://github.com/Mehulsri07}{\underline{github.com/Mehulsri07}} $|$
+    \href{https://mehulsri07.github.io/Portfolio-Moon/}{\underline{mehulsri07.github.io/Portfolio-Moon}}
+\end{center}
+
+\small{Final-year CS (AI/ML) student targeting DevOps and SRE roles. I build and run CI/CD pipelines, containerised stacks on AWS and Prometheus/Grafana monitoring, and maintain a desktop app with 17 tagged releases that a drilling business uses every day.}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Manipal University Jaipur}{2023 -- 2027}
+      {B.Tech, Computer Science \& Engineering (AI/ML)}{Jaipur, India}
+    \resumeItemListStart
+      \resumeItem{Relevant coursework: Operating Systems, Computer Networks, DBMS, Algorithms, AI/ML, NLP}
+    \resumeItemListEnd
+    \resumeSubheading
+      {Seth M.R. Jaipuria School}{2008 -- 2023}
+      {Class XII (ISC) -- 80.25\% (2023) \quad $|$ \quad Class X (ICSE) -- 91.20\% (2021)}{Lucknow, India}
+  \resumeSubHeadingListEnd
+
+%-----------SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, Go, TypeScript, SQL, Bash, Rust (Tauri backend)} \\
+     \textbf{Cloud}{: AWS (EC2, Lambda, API Gateway, DynamoDB, S3, CloudFront, EventBridge, Polly, SAM)} \\
+     \textbf{DevOps}{: Docker, Docker Compose, Kubernetes (kind, kubectl), Helm, GitHub Actions, GHCR, Nginx, Linux (Ubuntu)} \\
+     \textbf{Observability \& Testing}{: Prometheus, Grafana, Node Exporter, k6, pytest} \\
+     \textbf{Frameworks \& Data}{: React, Tauri, SQLite, PostgreSQL, Kafka, TensorFlow/Keras, Leaflet, Google Earth Engine}
+    }}
+ \end{itemize}
+
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{\href{https://github.com/Mehulsri07/StrataField}{StrataField}} -- Offline-First Desktop App for Borewell Data $|$ \emph{Tauri 2, Rust, React, TypeScript, SQLite}}{Released v1.0.15}
+      \resumeItemListStart
+        \resumeItem{Built and shipped a Windows desktop app that a drilling business uses daily to record \textbf{$\sim$500 borewells across 10 years} (soil layers, pipes, water levels, site photos), with an offline city map of water depths and geological cross-sections.}
+        \resumeItem{Rebuilt the original Electron app on Tauri 2, cutting the installer from \textbf{134 MB to under 7 MB}, and replaced sql.js with native SQLite (schema migrations, edit history, recycle bin, daily backups) that imports the old app's data automatically.}
+        \resumeItem{Set up GitHub Actions CI (typecheck, lint, unit tests, Windows end-to-end test, clean-machine installer test); tagged releases publish \textbf{signed builds} that installed copies auto-update from.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{\href{https://github.com/Mehulsri07/heat-shift-bot}{Off the Heat}} -- Heat-Safety Shift Planner $|$ \emph{AWS SAM, Lambda, DynamoDB, CloudFront}}{AWS hackathon, team project}
+      \resumeItemListStart
+        \resumeItem{Defined the whole backend as infrastructure as code with AWS SAM: an API Gateway + Lambda API on DynamoDB, plus an EventBridge-scheduled planner Lambda that scores each shift hour from the weather forecast and turns the plan into a Hindi voice note with Polly.}
+        \resumeItem{Served the React/Capacitor app from S3 behind CloudFront (origin access control); set up pull-request CI with a protected main branch, and replaced an LLM planner with deterministic, pytest-tested rules so the same weather always gives the same plan.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{\href{https://github.com/Mehulsri07/LoadLab}{LoadLab}} -- Load-Testing \& Observability Sandbox $|$ \emph{Go, Docker Compose, Nginx, Prometheus, Grafana, k6}}{AWS EC2}
+      \resumeItemListStart
+        \resumeItem{Deployed a Docker Compose stack on EC2: Nginx in front of a Go backend with deliberately CPU- and memory-heavy routes, scraped by Prometheus with Node Exporter and shown on provisioned Grafana dashboards (p50/p95/p99 by route).}
+        \resumeItem{Step-loaded the backend (capped at 1 vCPU / 512 MiB) with k6: throughput plateaued at \textbf{$\sim$3 req/s} and p95 latency rose from \textbf{0.2 s at 1 VU to 2.7 s at 8 VUs and 17.9 s at 32 VUs} as CPU pegged at 100\%, while memory peaked at 131 MiB, so CPU saturates first; fixed a Grafana redirect loop caused by Nginx stripping the sub-path in \texttt{proxy\_pass}.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{\href{https://github.com/CodexManvik/intelliops}{IntelliOps}} -- Agentic AIOps Platform $|$ \emph{Python, GitHub Actions, Kafka, Helm}}{Deloitte capstone, team project}
+      \resumeItemListStart
+        \resumeItem{Contributed the CI/CD workflows (lint, tests, Docker Compose smoke test, frontend build gate, GHCR image builds, blocking dependency audits) to a team-built platform for alert correlation, root-cause analysis and human-approved Kubernetes remediation.}
+        \resumeItem{Added Kafka as an event bus interchangeable with the in-memory backend (checked by contract tests), and a Helm chart for Postgres, Redis, all services and a migration job.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {India Space Academy}{May 2026 -- Jul 2026}
+      {Remote Sensing \& GIS Trainee}{Remote}
+      \resumeItemListStart
+        \resumeItem{Produced remote sensing reports on the Urban Heat Island effect and Aerosol Optical Depth / NO\textsubscript{2} over Lucknow using MODIS and Sentinel-5P data, processed in Google Earth Engine with band math and temporal compositing.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PUBLICATIONS-----------
+\section{Publications}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{Srivastava M., Talwar M., Singh S. -- ``Deep Learning-Based Invisible Image Watermarking Using DWT and CNN'' -- IEEE (under review). \href{https://github.com/Mehulsri07/Watermarking-cnn}{\underline{Code}}: TensorFlow/Keras, evaluated with PSNR, SSIM and bit error rate under noise, JPEG, crop, scale and rotation attacks.}}
+ \end{itemize}
+
+%-----------LEADERSHIP-----------
+\section{Leadership}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Aperture Digital Arts Society, Manipal University Jaipur}{}
+      {Head of Coverage Photography}{}
+      \resumeItemListStart
+        \resumeItem{Led a photography team across 75+ event assignments (CEO Conclave, Manipal Marathon, Oneiros, TechIdeate), managing coverage, delivery timelines and membership drives.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\end{document}

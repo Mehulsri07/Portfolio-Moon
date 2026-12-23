@@ -156,6 +156,42 @@
 .article .diff-del { color: #e58c8c; }
 .article .diff-add { color: #8fd6a3; }
 
+.table-wrap {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+}
+
+.article table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.article th,
+.article td {
+  padding: 0.7rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  color: var(--text);
+}
+
+.article th {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.article th:first-child,
+.article td:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+
+.article tbody tr:last-child td {
+  color: #e58c8c;
+}
+
 .article figure {
   margin-top: 2rem;
 }

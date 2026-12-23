@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LoadLab case study | Mehul Srivastava</title>
+  <meta name="description" content="Finding the breaking point of a Go service with k6: one CPU holds 40 requests a second at 54 ms p95, and 50 takes it to 11.5 seconds. What saturates first, and why.">
+  <link rel="canonical" href="https://mehulsri07.github.io/Portfolio-Moon/pages/loadlab.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:title" content="LoadLab case study | Mehul Srivastava">
+  <meta property="og:description" content="One CPU holds 40 requests a second at 54 ms p95. At 50, p95 is 11.5 seconds.">
+  <meta property="og:image" content="https://mehulsri07.github.io/Portfolio-Moon/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fonts load without blocking first paint; text shows in a fallback face for a moment -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&family=Space+Mono&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&family=Space+Mono&display=swap"></noscript>
+  <link rel="stylesheet" href="../css/pages.css?v=9" />
+  <link rel="stylesheet" href="../css/article.css?v=2" />
+</head>
+
+<body>
+
+  <div class="page-moon-wrap" aria-hidden="true"><img src="../assets/moon-disc.webp" alt="" class="page-moon" width="640" height="640" decoding="async"></div>
+
+  <nav class="nav" id="nav">
+    <a href="../index.html" class="back">
+      <span class="back-arrow">←</span> Mehul Srivastava
+    </a>
+    <div class="nav-links">
+      <a href="coding.html" class="nav-link active">Projects</a>
+      <a href="creativity.html" class="nav-link">Photography</a>
+      <a href="../index.html#about" class="nav-link">About</a>
+      <a href="../index.html#contact" class="nav-link">Contact</a>
+      <a href="../Mehul_Resume_.pdf" download class="nav-link">Resume</a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="coding.html">Projects</a><a href="creativity.html">Photography</a>
+    <a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a>
+    <a href="../Mehul_Resume_.pdf" download>Resume</a><a href="../index.html">Home</a>
+  </div>
+
+  <main class="article">
+    <p class="article-kind">Case study</p>
+    <h1>LoadLab</h1>
+    <p class="dek">A Go service built to be broken on purpose, and what happened when I broke it.</p>
+
+    <div class="article-meta">
+      <span>Go · Nginx · Docker Compose · Prometheus · Grafana · k6 · AWS EC2</span>
+      <a href="https://github.com/Mehulsri07/LoadLab" target="_blank" rel="noopener">Source</a>
+    </div>
+
+    <h2>The result</h2>
+    <p>One container with one CPU serves <strong>40 requests a second at a p95 of 54 ms</strong>. At 50 requests a second, p95 is <strong>11.5 seconds</strong> and 5.4% of requests fail. There's almost no warning in between.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Requests per second</th><th scope="col">p95 latency</th><th scope="col">Failed</th></tr></thead>
+        <tbody>
+          <tr><td>10</td><td>56 ms</td><td>0%</td></tr>
+          <tr><td>20</td><td>55 ms</td><td>0%</td></tr>
+          <tr><td>30</td><td>54 ms</td><td>0%</td></tr>
+          <tr><td>40</td><td>54 ms</td><td>0%</td></tr>
+          <tr><td>50</td><td>11,492 ms</td><td>5.4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Measured on 1 November 2026: k6 at a fixed arrival rate, 60 seconds a step, against one container limited to 1 CPU and 128 MiB on local Docker. The target was a p95 under 200 ms with at most 1% failures. The <a href="https://github.com/Mehulsri07/LoadLab/blob/60e3614559d16c03701f0bf69af6f99f2fb5a473/results/capacity.json" target="_blank" rel="noopener">raw results</a> are in the repo.</p>
+
+    <h2>Why it falls off a cliff</h2>
+    <p>Each request to the test route uses 20 ms of CPU and then waits 30 ms, like a call to a database. One CPU has 1,000 ms to give each second, so its ceiling is 1,000 / 20 = 50 requests a second.</p>
+    <p>Up to 40, requests take the 50 ms they need and little else. At 50 the CPU has no slack left. Any overhead means work arrives faster than it finishes, so the queue grows for as long as the test runs.</p>
+    <p>That makes latency a poor early warning here: it looked the same at 40 as at 10. CPU use and requests in flight are the numbers to watch.</p>
+
+    <h2>What runs out first</h2>
+    <p>A second step test, on 19 November, used the Compose limits of 1 CPU and 512 MiB and much heavier requests. Throughput levelled off at about 3 requests a second. p95 went from 0.2 s with one user to 2.7 s with 8 and 17.9 s with 32. The CPU sat at 100% while memory peaked at 131 MiB, so CPU goes first by a wide margin.</p>
+
+    <h2>The setup</h2>
+    <ul>
+      <li><strong>Nginx</strong> is the only container with a published port. It proxies the Go backend, Grafana and Prometheus.</li>
+      <li><strong>Prometheus</strong> scrapes the backend and Node Exporter every 5 seconds.</li>
+      <li><strong>Grafana</strong> loads its data source and dashboard from files, so one <code>docker compose up</code> brings up the graphs.</li>
+      <li><strong>Every container has a CPU and memory limit</strong>, so the backend breaks at a known point and the monitoring survives to show it.</li>
+    </ul>
+    <p>The stack has also run on an EC2 instance, where I fixed <a href="notes-grafana-subpath.html">a Grafana redirect loop behind Nginx</a>.</p>
+
+    <h2>What I changed</h2>
+    <p>To make the backend safe to scale, an <a href="https://github.com/Mehulsri07/LoadLab/pull/1" target="_blank" rel="noopener">open pull request</a> adds:</p>
+    <ul>
+      <li><strong>Clean shutdown.</strong> On SIGTERM it reports not ready, then gives requests in flight up to 20 seconds to finish.</li>
+      <li><strong>A test route with a fixed CPU cost</strong>, so results can be compared between runs.</li>
+      <li><strong>Faults on demand.</strong> A separate image adds latency and errors, and a memory leak can be switched on from an internal port.</li>
+      <li><strong>A 19 MB image</strong> that runs as a non-root user.</li>
+    </ul>
+
+    <h2>Limits of these numbers</h2>
+    <p>Both tests ran on one machine, not on EC2, and the steps were 10 requests a second apart. The true limit is somewhere between 40 and 50, and other hardware will give other numbers.</p>
+
+    <div class="article-end">
+      <a href="coding.html">All projects</a>
+      <a href="notes-grafana-subpath.html">Note: Grafana redirect loop</a>
+      <a href="https://github.com/Mehulsri07/LoadLab" target="_blank" rel="noopener">Source on GitHub</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>All works © Mehul Srivastava</p>
+  </footer>
+  <script src="../js/menu.js?v=2"></script>
+  <script type="module">import { initTransitions } from "../js/transitions.js?v=3"; initTransitions();</script>
+</body>
+
+</html>
