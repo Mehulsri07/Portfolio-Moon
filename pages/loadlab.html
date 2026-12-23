@@ -87,7 +87,7 @@
     <p>The stack has also run on an EC2 instance, where I fixed <a href="notes-grafana-subpath.html">a Grafana redirect loop behind Nginx</a>.</p>
 
     <h2>What I changed</h2>
-    <p>To make the backend safe to scale, an <a href="https://github.com/Mehulsri07/LoadLab/pull/1" target="_blank" rel="noopener">open pull request</a> adds:</p>
+    <p>To make the backend safe to scale, <a href="https://github.com/Mehulsri07/LoadLab/pull/1" target="_blank" rel="noopener">one pull request</a> added:</p>
     <ul>
       <li><strong>Clean shutdown.</strong> On SIGTERM it reports not ready, then gives requests in flight up to 20 seconds to finish.</li>
       <li><strong>A test route with a fixed CPU cost</strong>, so results can be compared between runs.</li>
