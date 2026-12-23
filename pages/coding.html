@@ -432,7 +432,7 @@
           <div class="project-details">
             <div class="details-content">
               <h3>Implementation</h3>
-              <p>Deployed as a Docker Compose stack on EC2, with the backend rewritten from Node.js to Go. Low, medium and high k6 load profiles show where p95 latency climbs and which resource saturates first. Fixed a Grafana redirect loop behind the Nginx sub-path proxy by correcting the root URL and forwarded headers.</p>
+              <p>Deployed as a Docker Compose stack on EC2, with the backend rewritten from Node.js to Go. Low, medium and high k6 load profiles show where p95 latency climbs and which resource saturates first. Fixed a Grafana redirect loop behind the Nginx sub-path proxy by keeping the <code>/grafana/</code> prefix in <code>proxy_pass</code>.</p>
               <h3>Tech Stack</h3>
               <p>Go, Nginx, Docker Compose, Prometheus, Node Exporter, Grafana, k6, AWS EC2</p>
             </div>
