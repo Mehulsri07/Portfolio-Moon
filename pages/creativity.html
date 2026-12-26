@@ -12,102 +12,16 @@
   <meta property="og:description" content="Event, stage and street photography by Mehul Srivastava.">
   <meta property="og:image" content="https://mehulsri07.github.io/Portfolio-Moon/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Fonts load without blocking first paint; text shows in a fallback face for a moment -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&family=Cormorant+Garamond:ital,wght@1,400&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&family=Cormorant+Garamond:ital,wght@1,400&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/pages.css?v=9" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap">
+  <link rel="stylesheet" href="../css/pages.css?v=10">
   <style>
-    body {
-      margin: 0;
-      padding: 0;
-    }
-
-    /* ── Hero Section ── */
-    .hero {
-      padding: 10rem 3rem 4rem;
-      max-width: 1400px;
-      margin: 0 auto;
-      position: relative;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 6rem;
-      left: -10%;
-      width: 50%;
-      height: 300px;
-      background: radial-gradient(ellipse, rgba(200, 184, 255, 0.04) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-label {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(2.8rem, 6vw, 4.6rem);
-      margin: 0 0 1.5rem 0;
-      letter-spacing: -0.01em;
-      line-height: 1.05;
-      color: var(--accent-warm);
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease-out) 0.35s forwards;
-    }
-
-    h1 em {
-      font-style: italic;
-      font-weight: 400;
-      color: var(--accent-warm);
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      font-weight: 300;
-      max-width: 520px;
-      line-height: 1.7;
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease-out) 0.5s forwards;
-    }
-
-    .hero-divider {
-      width: 60px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent), transparent);
-      margin: 3rem 0;
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease-out) 0.6s forwards;
-    }
-
-    .photo-count {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      color: var(--text-muted);
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease-out) 0.7s forwards;
-    }
-
     /* ── Gallery Section ── */
     .gallery-section {
       min-height: 100vh; /* holds the footer still while photos load in */
-      max-width: 1400px;
-      margin: 0 auto;
-      padding: 0 3rem 6rem;
+            padding: 40px var(--pad) 90px;
     }
-
     /* ── Masonry Grid ── */
     .masonry {
       columns: 3;
@@ -115,24 +29,15 @@
       opacity: 0;
       animation: fadeIn 1s var(--ease-out) 0.8s forwards;
     }
-
     /* ── Gallery Item ── */
     .gallery-item {
       break-inside: avoid;
       margin-bottom: 16px;
       position: relative;
-      border-radius: 8px;
       overflow: hidden;
       cursor: pointer;
-      background: var(--surface);
-      box-shadow: 0 0 22px rgba(255, 255, 255, 0.07);
-      transition: box-shadow 0.6s var(--ease-out);
-    }
-
-    .gallery-item:hover {
-      box-shadow: 0 0 32px rgba(255, 255, 255, 0.12);
-    }
-
+      background: #2E060D;
+          }
     .gallery-item img {
       display: block;
       width: 100%;
@@ -140,27 +45,23 @@
       transition: transform 0.6s var(--ease-out), filter 0.6s var(--ease-out);
       will-change: transform;
     }
-
     .gallery-item::after {
       content: '';
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg,
-          transparent 40%,
-          rgba(10, 10, 11, 0.6) 100%);
+      transparent 40%,
+      rgba(10, 10, 11, 0.6) 100%);
       opacity: 0;
       transition: opacity 0.4s var(--ease-out);
       pointer-events: none;
     }
-
     .gallery-item:hover img {
       transform: scale(1.04);
     }
-
     .gallery-item:hover::after {
       opacity: 1;
     }
-
     .gallery-item .item-overlay {
       position: absolute;
       bottom: 0;
@@ -176,16 +77,13 @@
       pointer-events: none;
       z-index: 2;
     }
-
     .gallery-item:hover .item-overlay {
       transform: translateY(0);
       opacity: 1;
     }
-
     .item-overlay .view-icon {
       width: 36px;
       height: 36px;
-      border-radius: 50%;
       background: rgba(255, 255, 255, 0.12);
       backdrop-filter: blur(10px);
       display: flex;
@@ -193,7 +91,6 @@
       justify-content: center;
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
-
     .item-overlay .view-icon svg {
       width: 16px;
       height: 16px;
@@ -201,17 +98,14 @@
       fill: none;
       stroke-width: 2;
     }
-
     .item-overlay .item-label {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-weight: 400;
+      font-family: var(--head);
+      font-stretch: 62%;
+      font-weight: 800;
       font-size: 1.25rem;
-      letter-spacing: 0.01em;
       color: rgba(255, 255, 255, 0.9);
       text-shadow: 0 1px 8px rgba(0,0,0,0.6);
     }
-
     /* ── Lightbox ── */
     .lightbox {
       position: fixed;
@@ -224,13 +118,11 @@
       visibility: hidden;
       transition: opacity 0.4s var(--ease-out), visibility 0.4s;
     }
-
     .lightbox.active {
       opacity: 1;
       visibility: visible;
       transition: opacity 0.4s var(--ease-out), visibility 0s; /* visible at once so focus can move in */
     }
-
     .lightbox-backdrop {
       position: absolute;
       inset: 0;
@@ -238,7 +130,6 @@
       backdrop-filter: blur(30px);
       -webkit-backdrop-filter: blur(30px);
     }
-
     /* Split layout: image left, info right */
     .lightbox-content {
       position: relative;
@@ -252,29 +143,24 @@
       opacity: 0;
       transition: transform 0.5s var(--ease-out), opacity 0.4s var(--ease-out);
     }
-
     .lightbox.active .lightbox-content {
       transform: scale(1) translateY(0);
       opacity: 1;
     }
-
     .lightbox-img-wrap {
       flex: 0 0 auto;
       max-height: 82vh;
       display: flex;
       align-items: center;
     }
-
     .lightbox-content img {
       max-height: 82vh;
       max-width: 58vw;
       width: auto;
       object-fit: contain;
-      border-radius: 6px;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
       display: block;
     }
-
     .lightbox-info {
       flex: 0 0 220px;
       display: flex;
@@ -285,51 +171,38 @@
       transform: translateX(16px);
       transition: opacity 0.45s var(--ease-out) 0.15s, transform 0.45s var(--ease-out) 0.15s;
     }
-
     .lightbox.active .lightbox-info {
       opacity: 1;
       transform: translateX(0);
     }
-
     .lightbox-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-weight: 400;
+      font-family: var(--head);
+      font-stretch: 62%;
+      font-weight: 800;
       font-size: 2.4rem;
-      color: var(--text);
+      color: #fff;
       line-height: 1.1;
-      letter-spacing: 0.02em;
     }
-
     .lightbox-divider {
       width: 40px;
-      height: 1px;
-      background: linear-gradient(90deg, var(--accent), transparent);
+      height: 4px;
+      background: #F6B62C;
     }
-
     .lightbox-camera {
-      font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 1rem;
       line-height: 1.6;
-      color: var(--text-muted);
+      color: #E3C9CC;
     }
-
     .lightbox-desc {
-      font-family: var(--sans);
-      font-size: 0.88rem;
-      color: var(--text-muted);
+      font-size: 1.05rem;
+      color: #E3C9CC;
       line-height: 1.7;
-      font-weight: 300;
     }
-
     .lightbox-counter-inline {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      color: var(--text-muted);
+      font-size: 1rem;
+      color: #E3C9CC;
       margin-top: 0.5rem;
     }
-
     .lightbox-close {
       position: absolute;
       top: 1.5rem;
@@ -337,7 +210,6 @@
       z-index: 2;
       width: 44px;
       height: 44px;
-      border-radius: 50%;
       background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.1);
@@ -347,12 +219,10 @@
       justify-content: center;
       transition: background 0.3s, transform 0.3s var(--ease-out);
     }
-
     .lightbox-close:hover {
       background: rgba(255, 255, 255, 0.15);
       transform: rotate(90deg);
     }
-
     .lightbox-close svg {
       width: 18px;
       height: 18px;
@@ -360,7 +230,6 @@
       fill: none;
       stroke-width: 2;
     }
-
     .lightbox-nav {
       position: absolute;
       top: 50%;
@@ -368,7 +237,6 @@
       z-index: 2;
       width: 48px;
       height: 48px;
-      border-radius: 50%;
       background: rgba(255, 255, 255, 0.06);
       backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -378,16 +246,13 @@
       justify-content: center;
       transition: background 0.3s, transform 0.3s var(--ease-out);
     }
-
     .lightbox-nav:hover {
       background: rgba(255, 255, 255, 0.14);
     }
-
     .lightbox-nav.prev { left: 1.5rem; }
     .lightbox-nav.next { right: 1.5rem; }
     .lightbox-nav.prev:hover { transform: translateY(-50%) translateX(-2px); }
     .lightbox-nav.next:hover { transform: translateY(-50%) translateX(2px); }
-
     .lightbox-nav svg {
       width: 20px;
       height: 20px;
@@ -395,28 +260,24 @@
       fill: none;
       stroke-width: 2;
     }
-
-    /* hide old counter element */
-    .lightbox-counter { display: none; }
-
     @media (max-width: 768px) {
       .lightbox-content {
-        flex-direction: column;
-        gap: 1.5rem;
-        max-width: 92vw;
-        align-items: flex-start;
+      flex-direction: column;
+      gap: 1.5rem;
+      max-width: 92vw;
+      align-items: flex-start;
       }
       .lightbox-content img {
-        max-width: 88vw;
-        max-height: 55vh;
+      max-width: 88vw;
+      max-height: 55vh;
       }
       .lightbox-info {
-        flex: none;
-        transform: translateY(10px);
-        transition: opacity 0.45s var(--ease-out) 0.15s, transform 0.45s var(--ease-out) 0.15s;
+      flex: none;
+      transform: translateY(10px);
+      transition: opacity 0.45s var(--ease-out) 0.15s, transform 0.45s var(--ease-out) 0.15s;
       }
       .lightbox.active .lightbox-info {
-        transform: translateY(0);
+      transform: translateY(0);
       }
       .lightbox-title { font-size: 1.9rem; }
       .lightbox-nav,
@@ -426,88 +287,55 @@
       .lightbox-nav.next { right: 1.25rem; }
       .lightbox-content { padding-bottom: 4.5rem; }
     }
-
     /* ── Responsive ── */
     @media (max-width: 1024px) {
       .masonry {
-        columns: 2;
+      columns: 2;
       }
-
-      .hero {
-        padding: 9rem 2rem 3rem;
-      }
-
       .gallery-section {
-        padding: 0 2rem 4rem;
-      }
-
-      .nav {
-        padding: 0.5rem 2rem;
+      padding: 32px var(--pad) 70px;
       }
     }
-
     @media (max-width: 640px) {
       .masonry {
-        columns: 1;
-        column-gap: 12px;
+      columns: 1;
+      column-gap: 12px;
       }
-
       .gallery-item {
-        margin-bottom: 12px;
+      margin-bottom: 12px;
       }
-
-      .hero {
-        padding: 8rem 1.5rem 2.5rem;
-      }
-
       .gallery-section {
-        padding: 0 1.5rem 3rem;
+      padding: 24px var(--pad) 60px;
       }
-
-      .nav {
-        padding: 0.35rem 1.5rem;
-      }
-
       h1 {
-        font-size: 2.2rem;
+      font-size: 2.2rem;
       }
     }
   </style>
 </head>
 
-<body>
+<body class="core">
 
-  <div class="page-moon-wrap" aria-hidden="true"><img src="../assets/moon-disc.webp" alt="" class="page-moon" width="640" height="640" decoding="async"></div>
 
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <a href="../index.html" class="back">
-      <span class="back-arrow">←</span> Mehul Srivastava
-    </a>
-    <div class="nav-links">
-      <a href="coding.html" class="nav-link">Projects</a>
-      <a href="creativity.html" class="nav-link active">Photography</a>
-      <a href="../index.html#about" class="nav-link">About</a>
-      <a href="../index.html#contact" class="nav-link">Contact</a>
-      <a href="../Mehul_Resume_.pdf" download class="nav-link">Resume</a>
+  <header class="band">
+    <nav class="top" aria-label="Main">
+      <a class="name" href="../index.html">Mehul Srivastava</a>
+      <div>
+        <a href="coding.html">Projects</a>
+        <a href="creativity.html" aria-current="page">Photos</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../Mehul_Resume_.pdf" download>Resume</a>
+      </div>
+    </nav>
+    <div class="head">
+      <h1>Caught before it moved on</h1>
+      <p class="dek">Stage, festival and street photography.</p>
+      <p class="count" id="photo-count"></p>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </nav>
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="coding.html">Projects</a><a href="creativity.html">Photography</a>
-    <a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a>
-    <a href="../Mehul_Resume_.pdf" download>Resume</a><a href="../index.html">Home</a>
-  </div>
+  </header>
 
   <main>
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <h1>Through the <em>Lens</em>,<br>Into the Frame.</h1>
-    <p class="subtitle">Stage, festival and street photography: light, motion and the moment right before it
-      passes.</p>
-    <div class="hero-divider"></div>
-    <div class="photo-count" id="photo-count"></div>
-  </section>
 
   <!-- Gallery — built dynamically from data/photos.json -->
   <section class="gallery-section" id="gallery">
@@ -516,9 +344,10 @@
 
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <p>All works © Mehul Srivastava · <a href="https://www.instagram.com/mehul_sri_07/" target="_blank" rel="noopener" style="display:inline-block;padding:0.6rem 0;color:inherit">Instagram</a></p>
+  <footer class="foot">
+    <p>I'm looking for a DevOps or SRE role from 2027.</p>
+    <div class="links"><a href="mailto:meulsri.0701@gmail.com">meulsri.0701@gmail.com</a><a href="https://www.linkedin.com/in/mehul-sri/">LinkedIn</a><a href="https://www.instagram.com/mehul_sri_07/">Instagram</a><a href="../index.html">Back to the surface</a></div>
+    <small>© Mehul Srivastava</small>
   </footer>
 
   <!-- Lightbox -->
@@ -703,8 +532,6 @@
 
   </script>
 
-  <script src="../js/menu.js?v=2"></script>
-  <script type="module">import { initTransitions } from "../js/transitions.js?v=4"; initTransitions();</script>
 </body>
 
 </html>

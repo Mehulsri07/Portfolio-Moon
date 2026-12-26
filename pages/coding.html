@@ -12,693 +12,212 @@
   <meta property="og:description" content="A released desktop app, CI/CD pipelines, observability on AWS, and deep learning research.">
   <meta property="og:image" content="https://mehulsri07.github.io/Portfolio-Moon/assets/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Fonts load without blocking first paint; text shows in a fallback face for a moment -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/pages.css?v=9" />
-  <style>
-    /* ── Design Tokens ── */
-    :root {
-      --accent-green: #6fdc8c;
-      --accent-green-dim: rgba(111, 220, 140, 0.07);
-      --text-body: #b4b4b8;
-    }
-
-    .back:hover {
-      color: var(--accent-green);
-    }
-
-    /* ── Hero Section ── */
-    .hero {
-      padding: 10rem 3rem 4rem;
-      max-width: 1100px;
-      margin: 0 auto;
-      position: relative;
-      z-index: 5;
-    }
-
-    .hero-label {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      color: var(--accent-green);
-      margin-bottom: 1.5rem;
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease-out) 0.2s forwards;
-    }
-
-    h1 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(2.8rem, 6vw, 4.6rem);
-      margin: 0 0 1.5rem 0;
-      letter-spacing: -0.01em;
-      line-height: 1.05;
-      color: var(--accent-warm);
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease-out) 0.35s forwards;
-    }
-
-    h1 em {
-      font-style: italic;
-      font-weight: 400;
-      color: var(--accent-warm);
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 1.1rem;
-      font-weight: 300;
-      max-width: 60ch;
-      line-height: 1.7;
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease-out) 0.5s forwards;
-    }
-
-    .subtitle-link {
-      color: var(--text);
-      text-decoration: underline;
-      text-decoration-color: rgba(226, 217, 198, 0.4);
-      text-underline-offset: 0.25em;
-    }
-
-    .subtitle-link:hover {
-      text-decoration-color: var(--accent-warm);
-    }
-
-    /* ── Section Divider ── */
-    .section-divider {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 3rem;
-      position: relative;
-      z-index: 5;
-    }
-
-    .section-label {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.25em;
-      color: var(--text-muted);
-      padding-bottom: 1rem;
-      margin-bottom: 0;
-      border-bottom: 1px solid var(--border);
-      opacity: 0;
-      animation: fadeUp 0.8s var(--ease-out) 0.7s forwards;
-    }
-
-    /* ── Projects Grid ── */
-    .projects-section {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 3rem 4rem;
-      position: relative;
-      z-index: 5;
-    }
-
-    .projects-grid {
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-top: 1.5rem;
-      background: var(--border);
-      gap: 1px;
-      opacity: 0;
-      animation: fadeIn 1s var(--ease-out) 0.8s forwards;
-    }
-
-    /* ── Project Card ── */
-    .project-card {
-      padding: 2rem 2.5rem;
-      background: var(--bg);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 2rem;
-      align-items: center;
-      transition: background 0.35s var(--ease-out);
-      cursor: default;
-    }
-
-    .project-card { scroll-margin-top: 6rem; }
-    .project-card.has-shot {
-      grid-template-columns: 260px 1fr;
-      gap: 1rem 2rem;
-      align-items: start;
-    }
-    .has-shot .card-actions { grid-column: 2; }
-    .card-thumb {
-      display: block;
-      grid-row: span 2;
-      width: 100%;
-      height: auto;
-      border-radius: 8px;
-      box-shadow: 0 0 0 1px var(--border);
-    }
-
-    .project-card:hover {
-      background: var(--surface);
-    }
-
-    .card-body {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .card-meta {
-      font-family: var(--mono);
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .lang-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      margin-right: 5px;
-      vertical-align: middle;
-    }
-
-    .lang-py {
-      background: #3572A5;
-    }
-
-    .lang-ts {
-      background: #3178c6;
-    }
-
-    .lang-go {
-      background: #00ADD8;
-    }
-
-    .card-body h2 {
-      font-size: 1.2rem;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-      color: var(--text);
-      transition: color 0.3s;
-    }
-
-    .project-card:hover .card-body h2 {
-      color: #fff;
-    }
-
-    .card-body p {
-      color: var(--text-body);
-      font-size: 0.95rem;
-      font-weight: 300;
-      max-width: 64ch;
-      line-height: 1.7;
-    }
-
-    .card-fact {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      letter-spacing: 0.02em;
-      color: var(--accent-green);
-    }
-
-    .card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .card-link {
-      font-family: var(--mono);
-      font-weight: 400;
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      text-decoration: none;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      min-height: 44px;
-      padding: 0 1.1rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      transition: all 0.3s var(--ease-out);
-      white-space: nowrap;
-    }
-
-    .card-link:hover {
-      color: var(--accent-green);
-      border-color: rgba(111, 220, 140, 0.3);
-      background: var(--accent-green-dim);
-    }
-
-    .card-link .link-arrow {
-      font-size: 0.8rem;
-      transition: transform 0.3s var(--ease-out);
-    }
-
-    .card-link:hover .link-arrow {
-      transform: translate(2px, -2px);
-    }
-
-    /* ── Project Details (Expandable) ── */
-    .project-details {
-      display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
-      transition: grid-template-rows 0.4s var(--ease-out), opacity 0.4s var(--ease-out), visibility 0s 0.4s;
-    }
-    .project-details.expanded {
-      grid-template-rows: 1fr; opacity: 1; visibility: visible;
-      transition: grid-template-rows 0.4s var(--ease-out), opacity 0.4s var(--ease-out);
-    }
-    .details-content { min-height: 0; overflow: hidden; }
-    .details-content::before { content: ''; display: block; margin: 1.25rem 0 1.5rem; border-top: 1px solid var(--border); }
-    .details-content h3 { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-green); margin-bottom: 0.5rem; }
-    .details-content p { font-size: 0.9rem; line-height: 1.65; margin-bottom: 1rem; }
-    .btn-toggle-details {
-      background: none; border: none; color: var(--text-muted); font-family: var(--mono); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; cursor: pointer; transition: color 0.3s; display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 0.25rem;
-    }
-    .btn-toggle-details:hover { color: var(--text); }
-    .btn-toggle-details::after {
-      content: ''; width: 6px; height: 6px; margin-top: -3px;
-      border-right: 1px solid currentColor; border-bottom: 1px solid currentColor;
-      transform: rotate(45deg); transition: transform 0.3s var(--ease-out);
-    }
-    .btn-toggle-details[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: 3px; }
-
-    /* ── Earlier work: same rows, quieter ── */
-    .projects-grid.earlier .project-card { padding-top: 1.5rem; padding-bottom: 1.5rem; }
-    .projects-grid.earlier .card-body h2 { font-size: 1.05rem; }
-
-    /* ── Project screenshots ── */
-    .card-shots {
-      margin-bottom: 1.5rem;
-      max-width: 720px;
-    }
-    .card-shots a {
-      display: block;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 0 0 1px var(--border);
-      transition: box-shadow 0.3s var(--ease-out);
-    }
-    .card-shots a:hover {
-      box-shadow: 0 0 0 1px var(--border-hover), 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-    .card-shots img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .shot-strip {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-      margin-top: 0.6rem;
-    }
-    .card-shots figcaption {
-      margin-top: 0.6rem;
-      font-family: var(--mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    /* ── Footer ── */
-    .footer {
-      position: relative;
-      z-index: 5;
-    }
-    .nav-link.active { color: var(--accent-green); }
-
-    /* ── Responsive ── */
-    @media (max-width: 768px) {
-      .hero { padding: 8rem 1.5rem 2.5rem; }
-      .section-divider, .projects-section { padding-left: 1.5rem; padding-right: 1.5rem; }
-      .project-card, .project-card.has-shot { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
-      .has-shot .card-actions { grid-column: auto; }
-      .card-thumb { grid-row: auto; }
-      .card-actions { align-self: flex-start; }
-      h1 { font-size: 2.2rem; }
-    }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap">
+  <link rel="stylesheet" href="../css/pages.css?v=10">
 </head>
 
-<body>
+<body class="rock">
 
-  <div class="page-moon-wrap" aria-hidden="true"><img src="../assets/moon-disc.webp" alt="" class="page-moon" width="640" height="640" decoding="async"></div>
-
-  <!-- Navigation -->
-  <nav class="nav" id="nav">
-    <a href="../index.html" class="back">
-      <span class="back-arrow">←</span> Mehul Srivastava
-    </a>
-    <div class="nav-links">
-      <a href="coding.html" class="nav-link active">Projects</a>
-      <a href="creativity.html" class="nav-link">Photography</a>
-      <a href="../index.html#about" class="nav-link">About</a>
-      <a href="../index.html#contact" class="nav-link">Contact</a>
-      <a href="../Mehul_Resume_.pdf" download class="nav-link">Resume</a>
+  <header class="band">
+    <nav class="top" aria-label="Main">
+      <a class="name" href="../index.html">Mehul Srivastava</a>
+      <div>
+        <a href="coding.html" aria-current="page">Projects</a>
+        <a href="creativity.html">Photos</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../Mehul_Resume_.pdf" download>Resume</a>
+      </div>
+    </nav>
+    <div class="head">
+      <h1>Everything I've shipped and run</h1>
+      <p class="dek">Load-tested services, CI/CD pipelines, incident tooling on Kubernetes, and a desktop app people use every day. The source for all of it is on <a href="https://github.com/Mehulsri07">GitHub</a>.</p>
     </div>
-    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-  </nav>
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="coding.html">Projects</a><a href="creativity.html">Photography</a>
-    <a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a>
-    <a href="../Mehul_Resume_.pdf" download>Resume</a><a href="../index.html">Home</a>
-  </div>
+    <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q90 4 190 26T400 30T610 22T820 36T1010 20T1200 30V60H0Z"/></svg>
+  </header>
 
-  <main>
-  <!-- Hero -->
-  <section class="hero" id="hero">
-    <h1>Things I've <em>shipped</em><br>and run.</h1>
-    <p class="subtitle">Final-year CS (AI/ML) student looking for DevOps and SRE roles: a released desktop
-      app, CI/CD pipelines, and load-tested, monitored services on AWS. Source for all of it is on
-      <a class="subtitle-link" href="https://github.com/Mehulsri07" target="_blank" rel="noopener">GitHub</a>.</p>
+  <main class="projects">
+  <h2 class="group">Selected work</h2>
 
-  </section>
-
-  <!-- Section Divider -->
-  <div class="section-divider">
-    <div class="section-label">Selected work</div>
-  </div>
-
-  <!-- Projects -->
-  <section class="projects-section">
-    <div class="projects-grid" id="projects-grid">
-
-      <article class="project-card has-shot" id="stratafield">
-        <img class="card-thumb" src="../Images/projects/stratafield-home-thumb.webp" alt="StrataField's home screen with borewell records and water levels" width="640" height="400" loading="lazy" decoding="async">
-        <div class="card-body">
-          <div class="card-meta">
-            <span><span class="lang-dot lang-ts"></span>TypeScript</span>
-            <span data-release="Mehulsri07/StrataField">Released · auto-updating</span>
-          </div>
-          <h2>StrataField</h2>
-          <div class="card-fact">Installer cut from 134 MB to 6.4 MB · in daily use at a drilling business</div>
-          <p>Offline-first Windows desktop app used day to day by my family's drilling business to record borewells,
-            soil layers, pipes, water levels and site photos, with an offline city map of water depths and geological
-            cross-sections.</p>
-
-
-          <div class="project-details">
-            <div class="details-content">
-              <figure class="card-shots">
-                <a class="shot-main" href="../Images/projects/stratafield-home.webp" target="_blank" rel="noopener">
-                  <img data-src="../Images/projects/stratafield-home.webp" alt="StrataField's home screen: water level over the years, the newest borewells and what needs attention" width="1240" height="780" loading="lazy" decoding="async">
-                </a>
-                <div class="shot-strip">
-                  <a href="../Images/projects/stratafield-borewell.webp" target="_blank" rel="noopener"><img data-src="../Images/projects/stratafield-borewell.webp" alt="A borewell's page: details, soil layers, pipe and water level" width="1000" height="629" loading="lazy" decoding="async"></a>
-                  <a href="../Images/projects/stratafield-map.webp" target="_blank" rel="noopener"><img data-src="../Images/projects/stratafield-map.webp" alt="The map, coloured by depth to water" width="1000" height="629" loading="lazy" decoding="async"></a>
-                  <a href="../Images/projects/stratafield-section-drawing.webp" target="_blank" rel="noopener"><img data-src="../Images/projects/stratafield-section-drawing.webp" alt="A cross-section between borewells: measured columns with estimates between them" width="1000" height="629" loading="lazy" decoding="async"></a>
-                </div>
-                <figcaption>Screenshots from the released app.</figcaption>
-              </figure>
-              <h3>Implementation</h3>
-              <p>Rebuilt the original Electron version on Tauri 2, cutting the installer from 134 MB to 6.4 MB, and replaced sql.js with native SQLite (schema migrations, edit history, recycle bin, daily backups) that imports the old app's data automatically. GitHub Actions runs typecheck, lint, unit tests, a Windows end-to-end test and a clean-machine installer test; tagged releases publish signed builds that installed copies auto-update from.</p>
-              <h3>Tech Stack</h3>
-              <p>Tauri 2, React, TypeScript, Rust, SQLite, Leaflet, Vitest, GitHub Actions</p>
-            </div>
-          </div>
-        </div>
-        <div class="card-actions">
-          <button class="btn-toggle-details" aria-expanded="false">Details</button>
-          <a href="stratafield.html" class="card-link">Case study
-            <span class="link-arrow">→</span></a>
-          <a href="https://github.com/Mehulsri07/StrataField/releases/latest" target="_blank" rel="noopener" class="card-link">Download
-            <span class="link-arrow">↗</span></a>
-          <a href="https://github.com/Mehulsri07/StrataField" target="_blank" rel="noopener" class="card-link">Source
-            <span class="link-arrow">↗</span></a>
-        </div>
-      </article>
-
-      <article class="project-card has-shot" id="loadlab">
-        <img class="card-thumb" src="../Images/projects/loadlab-latency.svg" alt="Bar chart: p95 latency stays near 55 ms from 10 to 40 requests a second, then jumps to 11.5 seconds at 50" width="640" height="400" loading="lazy" decoding="async">
-        <div class="card-body">
-          <div class="card-meta">
-            <span><span class="lang-dot lang-go"></span>Go</span>
-            <span>AWS EC2</span>
-          </div>
-          <h2>LoadLab</h2>
-          <div class="card-fact">Measured: 40 rps per container at 54 ms p95, then 11.5 s at 50 rps</div>
-          <p>A load-testing and observability sandbox built to fail on purpose: Nginx in front of a Go backend with
-            deliberately CPU- and memory-heavy routes, scraped by Prometheus and visualised in Grafana.</p>
-
-          <div class="project-details">
-            <div class="details-content">
-              <h3>Implementation</h3>
+    <article id="loadlab" class="project shot">
+      <img src="../Images/projects/loadlab-latency.svg" alt="Bar chart: p95 latency stays near 55 ms from 10 to 40 requests a second, then jumps to 11.5 seconds at 50" width="640" height="400" loading="lazy" decoding="async">
+      <div>
+        <p class="meta">Go · AWS EC2</p>
+        <h3>LoadLab</h3>
+        <p class="fact">Measured: 40 rps per container at 54 ms p95, then 11.5 s at 50 rps</p>
+        <p>A load-testing and observability sandbox built to fail on purpose: Nginx in front of a Go backend with deliberately CPU- and memory-heavy routes, scraped by Prometheus and visualised in Grafana.</p>
+        <div class="links"><a href="loadlab.html">Case study</a><a href="https://github.com/Mehulsri07/LoadLab">Source</a></div>
+        <details>
+          <summary>How it's built</summary>
+          <div>
+              <h4>Implementation</h4>
               <p>Deployed as a Docker Compose stack on EC2, with the backend rewritten from Node.js to Go. A k6 step test found the breaking point: one CPU holds 40 requests a second at 54 ms p95, and at 50 it falls over. CPU saturates well before memory. Fixed a Grafana redirect loop behind the Nginx sub-path proxy by keeping the <code>/grafana/</code> prefix in <code>proxy_pass</code>.</p>
-              <h3>Tech Stack</h3>
+              <h4>Tech Stack</h4>
               <p>Go, Nginx, Docker Compose, Prometheus, Node Exporter, Grafana, k6, AWS EC2</p>
-            </div>
           </div>
-        </div>
-        <div class="card-actions">
-          <button class="btn-toggle-details" aria-expanded="false">Details</button>
-          <a href="loadlab.html" class="card-link">Case study
-            <span class="link-arrow">→</span></a>
-          <a href="https://github.com/Mehulsri07/LoadLab" target="_blank" rel="noopener" class="card-link">Source
-            <span class="link-arrow">↗</span></a>
-        </div>
-      </article>
+        </details>
+      </div>
+    </article>
 
-      <article class="project-card has-shot" id="intelliops">
-        <img class="card-thumb" src="../Images/projects/intelliops-overview-thumb.webp" alt="IntelliOps overview screen: the incident pipeline and Prometheus signals" width="640" height="400" loading="lazy" decoding="async">
-        <div class="card-body">
-          <div class="card-meta">
-            <span><span class="lang-dot lang-py"></span>Python</span>
-            <span>Deloitte capstone · team project</span>
-          </div>
-          <h2>IntelliOps</h2>
-          <div class="card-fact">My part: CI/CD workflows, Kafka event bus, Helm chart</div>
-          <p>Deloitte capstone: an agentic AIOps platform for alert correlation, root-cause analysis and human-approved Kubernetes
-            remediation. I contributed the CI/CD workflows, the Kafka event bus and the Helm chart.</p>
-
-          <div class="project-details">
-            <div class="details-content">
-              <figure class="card-shots">
-                <a class="shot-main" href="../Images/projects/intelliops-overview.webp" target="_blank" rel="noopener">
-                  <img data-src="../Images/projects/intelliops-overview.webp" alt="IntelliOps overview: the live pipeline from detect to verify, noise reduction, and Prometheus signals for CPU, memory, latency and error rate" width="1440" height="900" loading="lazy" decoding="async">
-                </a>
+    <article id="intelliops" class="project shot">
+      <a href="../Images/projects/intelliops-overview.webp" target="_blank" rel="noopener"><img src="../Images/projects/intelliops-overview-thumb.webp" alt="IntelliOps overview screen: the incident pipeline and Prometheus signals" width="640" height="400" loading="lazy" decoding="async"></a>
+      <div>
+        <p class="meta">Python · Deloitte capstone · team project</p>
+        <h3>IntelliOps</h3>
+        <p class="fact">My part: CI/CD workflows, Kafka event bus, Helm chart</p>
+        <p>Deloitte capstone: an agentic AIOps platform for alert correlation, root-cause analysis and human-approved Kubernetes remediation. I contributed the CI/CD workflows, the Kafka event bus and the Helm chart.</p>
+        <div class="links"><a href="https://github.com/CodexManvik/intelliops/pulls?q=is%3Apr+is%3Amerged+author%3AMehulsri07">My merged PRs</a><a href="https://github.com/CodexManvik/intelliops">Source</a></div>
+        <details>
+          <summary>How it's built</summary>
+          <div>
+              <figure>
                 <div class="shot-strip">
-                  <a href="../Images/projects/intelliops-incidents.webp" target="_blank" rel="noopener"><img data-src="../Images/projects/intelliops-incidents.webp" alt="An incident collapsed from several alerts, moving through correlation, root-cause analysis, approval and verification" width="1000" height="625" loading="lazy" decoding="async"></a>
-                  <a href="../Images/projects/intelliops-governance.webp" target="_blank" rel="noopener"><img data-src="../Images/projects/intelliops-governance.webp" alt="Governance: RBAC, reversible-only and human-in-the-loop gates with pass and block counts" width="1000" height="625" loading="lazy" decoding="async"></a>
-                  <a href="../Images/projects/intelliops-audit-log.webp" target="_blank" rel="noopener"><img data-src="../Images/projects/intelliops-audit-log.webp" alt="The audit log of every approval, execution and escalation" width="1000" height="625" loading="lazy" decoding="async"></a>
+                  <a href="../Images/projects/intelliops-incidents.webp" target="_blank" rel="noopener"><img src="../Images/projects/intelliops-incidents.webp" alt="An incident collapsed from several alerts, moving through correlation, root-cause analysis, approval and verification" width="1000" height="625" loading="lazy" decoding="async"></a>
+                  <a href="../Images/projects/intelliops-governance.webp" target="_blank" rel="noopener"><img src="../Images/projects/intelliops-governance.webp" alt="Governance: RBAC, reversible-only and human-in-the-loop gates with pass and block counts" width="1000" height="625" loading="lazy" decoding="async"></a>
+                  <a href="../Images/projects/intelliops-audit-log.webp" target="_blank" rel="noopener"><img src="../Images/projects/intelliops-audit-log.webp" alt="The audit log of every approval, execution and escalation" width="1000" height="625" loading="lazy" decoding="async"></a>
                 </div>
                 <figcaption>Screenshots from the running platform: overview, an incident, governance gates and the audit log.</figcaption>
               </figure>
-              <h3>My Contribution</h3>
+              <h4>My Contribution</h4>
               <p>CI/CD workflows covering lint, tests, a Docker Compose smoke test, a frontend build gate and GHCR image builds. Added Kafka as an event bus interchangeable with the in-memory backend (checked by contract tests), a Helm chart for Postgres, Redis, all services and a migration job, and a load-test script.</p>
-              <h3>Tech Stack</h3>
+              <h4>Tech Stack</h4>
               <p>Python, GitHub Actions, Kafka, Helm, Kubernetes, PostgreSQL, Redis, GHCR</p>
-            </div>
           </div>
-        </div>
-        <div class="card-actions">
-          <button class="btn-toggle-details" aria-expanded="false">Details</button>
-          <a href="https://github.com/CodexManvik/intelliops/pulls?q=is%3Apr+is%3Amerged+author%3AMehulsri07" target="_blank" rel="noopener" class="card-link">My merged PRs
-            <span class="link-arrow">↗</span></a>
-          <a href="https://github.com/CodexManvik/intelliops" target="_blank" rel="noopener" class="card-link">Source
-            <span class="link-arrow">↗</span></a>
-        </div>
-      </article>
+        </details>
+      </div>
+    </article>
 
-      <article class="project-card">
-        <div class="card-body">
-          <div class="card-meta">
-            <span><span class="lang-dot lang-py"></span>Python</span>
-            <span>AWS serverless · hackathon team project</span>
+    <article id="stratafield" class="project shot">
+      <a href="../Images/projects/stratafield-home.webp" target="_blank" rel="noopener"><img src="../Images/projects/stratafield-home-thumb.webp" alt="StrataField's home screen with borewell records and water levels" width="640" height="400" loading="lazy" decoding="async"></a>
+      <div>
+        <p class="meta">TypeScript · <span data-release="Mehulsri07/StrataField">Released · auto-updating</span></p>
+        <h3>StrataField</h3>
+        <p class="fact">Installer cut from 134 MB to 6.4 MB · in daily use at a drilling business</p>
+        <p>Offline-first Windows desktop app used day to day by a drilling business to record borewells, soil layers, pipes, water levels and site photos, with an offline city map of water depths and geological cross-sections.</p>
+        <div class="links"><a href="stratafield.html">Case study</a><a href="https://github.com/Mehulsri07/StrataField/releases/latest">Download</a><a href="https://github.com/Mehulsri07/StrataField">Source</a></div>
+        <details>
+          <summary>How it's built</summary>
+          <div>
+              <figure>
+                <div class="shot-strip">
+                  <a href="../Images/projects/stratafield-borewell.webp" target="_blank" rel="noopener"><img src="../Images/projects/stratafield-borewell.webp" alt="A borewell's page: details, soil layers, pipe and water level" width="1000" height="629" loading="lazy" decoding="async"></a>
+                  <a href="../Images/projects/stratafield-map.webp" target="_blank" rel="noopener"><img src="../Images/projects/stratafield-map.webp" alt="The map, coloured by depth to water" width="1000" height="629" loading="lazy" decoding="async"></a>
+                  <a href="../Images/projects/stratafield-section-drawing.webp" target="_blank" rel="noopener"><img src="../Images/projects/stratafield-section-drawing.webp" alt="A cross-section between borewells: measured columns with estimates between them" width="1000" height="629" loading="lazy" decoding="async"></a>
+                </div>
+                <figcaption>Screenshots from the released app.</figcaption>
+              </figure>
+              <h4>Implementation</h4>
+              <p>Rebuilt the original Electron version on Tauri 2, cutting the installer from 134 MB to 6.4 MB, and replaced sql.js with native SQLite (schema migrations, edit history, recycle bin, daily backups) that imports the old app's data automatically. GitHub Actions runs typecheck, lint, unit tests, a Windows end-to-end test and a clean-machine installer test; tagged releases publish signed builds that installed copies auto-update from.</p>
+              <h4>Tech Stack</h4>
+              <p>Tauri 2, React, TypeScript, Rust, SQLite, Leaflet, Vitest, GitHub Actions</p>
           </div>
-          <h2>Off the Heat</h2>
-          <div class="card-fact">My part: AWS infrastructure, API, CI and the first app screens</div>
-          <p>Tells a construction supervisor which hours are safe for outdoor work in extreme heat, and turns the plan
-            into a Hindi voice note for the crew. Built for the WeMakeDevs x AWS hackathon.</p>
+        </details>
+      </div>
+    </article>
 
-          <div class="project-details">
-            <div class="details-content">
-              <h3>Implementation</h3>
+    <article class="project">
+      <div>
+        <p class="meta">Python · AWS serverless · hackathon team project</p>
+        <h3>Off the Heat</h3>
+        <p class="fact">My part: AWS infrastructure, API, CI and the first app screens</p>
+        <p>Tells a construction supervisor which hours are safe for outdoor work in extreme heat, and turns the plan into a Hindi voice note for the crew. Built for the WeMakeDevs x AWS hackathon.</p>
+        <div class="links"><a href="https://d1gu9h8j3658ef.cloudfront.net">Live app</a><a href="https://github.com/Mehulsri07/heat-shift-bot">Source</a></div>
+        <details>
+          <summary>How it's built</summary>
+          <div>
+              <h4>Implementation</h4>
               <p>The backend is defined in AWS SAM: API Gateway and Lambda on DynamoDB, plus a planner Lambda run by EventBridge Scheduler that scores each shift hour from the forecast and has Polly read out the plan. The app is served from S3 through CloudFront. The rules are plain, tested Python, so the same weather always gives the same plan, and every change goes through pull-request CI.</p>
-              <h3>Tech Stack</h3>
+              <h4>Tech Stack</h4>
               <p>Python, AWS SAM, Lambda, API Gateway, DynamoDB, EventBridge, Polly, S3, CloudFront, React, TypeScript</p>
-            </div>
           </div>
-        </div>
-        <div class="card-actions">
-          <button class="btn-toggle-details" aria-expanded="false">Details</button>
-          <a href="https://d1gu9h8j3658ef.cloudfront.net" target="_blank" rel="noopener" class="card-link">Live app
-            <span class="link-arrow">↗</span></a>
-          <a href="https://github.com/Mehulsri07/heat-shift-bot" target="_blank" rel="noopener" class="card-link">Source
-            <span class="link-arrow">↗</span></a>
-        </div>
-      </article>
+        </details>
+      </div>
+    </article>
 
-      <article class="project-card">
-        <div class="card-body">
-          <div class="card-meta">
-            <span><span class="lang-dot lang-py"></span>Python</span>
-            <span>IEEE · under review</span>
-          </div>
-          <h2>Invisible Image Watermarking (DWT + CNN)</h2>
-          <p>Deep learning-based invisible image watermarking using the Discrete Wavelet Transform and a CNN. Written up
-            as a paper with M. Talwar and S. Singh, currently under review at IEEE.</p>
-
-          <div class="project-details">
-            <div class="details-content">
-              <h3>Evaluation</h3>
+    <article class="project">
+      <div>
+        <p class="meta">Python · IEEE · under review</p>
+        <h3>Invisible Image Watermarking (DWT + CNN)</h3>
+        <p>Deep learning-based invisible image watermarking using the Discrete Wavelet Transform and a CNN. Written up as a paper with M. Talwar and S. Singh, currently under review at IEEE.</p>
+        <div class="links"><a href="https://github.com/Mehulsri07/Watermarking-cnn">Source</a></div>
+        <details>
+          <summary>How it's built</summary>
+          <div>
+              <h4>Evaluation</h4>
               <p>Measured with PSNR, SSIM and bit error rate under noise, JPEG compression, crop, scale and rotation attacks.</p>
-              <h3>Tech Stack</h3>
+              <h4>Tech Stack</h4>
               <p>Python, TensorFlow, Keras</p>
-            </div>
           </div>
-        </div>
-        <div class="card-actions">
-          <button class="btn-toggle-details" aria-expanded="false">Details</button>
-          <a href="https://github.com/Mehulsri07/Watermarking-cnn" target="_blank" rel="noopener"
-            class="card-link">Source <span class="link-arrow">↗</span></a>
-        </div>
-      </article>
+        </details>
+      </div>
+    </article>
 
-    </div>
-  </section>
+  <h2 class="group">Earlier work</h2>
 
-  <div class="section-divider">
-    <div class="section-label">Earlier work</div>
-  </div>
+    <article class="project">
+      <div>
+        <p class="meta">TypeScript · Web predecessor of StrataField</p>
+        <h3>StrataDesk</h3>
+        <p>Full-stack React/TypeScript app for borewell data (Excel import, map, cross-sections) with CI/CD via GitHub Actions, GHCR and AWS Systems Manager to EC2, plus Prometheus/Grafana monitoring and k6 load tests.</p>
+        <div class="links"><a href="https://github.com/Mehulsri07/StrataDesk">Source</a></div>
+      </div>
+    </article>
 
-  <section class="projects-section">
-    <div class="projects-grid earlier">
+    <article class="project">
+      <div>
+        <p class="meta">Python</p>
+        <h3>Handwritten Math Expressions with Deep Learning</h3>
+        <p>CRNN + CTC model in TensorFlow that reads handwritten math expressions from images and solves them, trained on Kaggle plus synthetic data.</p>
+        <div class="links"><a href="https://github.com/Mehulsri07/Handwritten-Math-Expressions-using-Deep-Learning">Source</a></div>
+      </div>
+    </article>
 
-      <article class="project-card">
-        <div class="card-body">
-          <div class="card-meta">
-            <span><span class="lang-dot lang-ts"></span>TypeScript</span>
-            <span>Web predecessor of StrataField</span>
-          </div>
-          <h2>StrataDesk</h2>
-          <p>Full-stack React/TypeScript app for borewell data (Excel import, map, cross-sections) with CI/CD via GitHub
-            Actions, GHCR and AWS Systems Manager to EC2, plus Prometheus/Grafana monitoring and k6 load tests.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://github.com/Mehulsri07/StrataDesk" target="_blank" rel="noopener" class="card-link">Source
-            <span class="link-arrow">↗</span></a>
-        </div>
-      </article>
+  <h2 class="group">Notes</h2>
 
-      <article class="project-card">
-        <div class="card-body">
-          <div class="card-meta">
-            <span><span class="lang-dot lang-py"></span>Python</span>
-          </div>
-          <h2>Handwritten Math Expressions with Deep Learning</h2>
-          <p>CRNN + CTC model in TensorFlow that reads handwritten math expressions from images and solves them, trained
-            on Kaggle plus synthetic data.</p>
-        </div>
-        <div class="card-actions">
-          <a href="https://github.com/Mehulsri07/Handwritten-Math-Expressions-using-Deep-Learning" target="_blank"
-            rel="noopener" class="card-link">Source <span class="link-arrow">↗</span></a>
-        </div>
-      </article>
+    <article class="project">
+      <div>
+        <p class="meta">LoadLab · 23 Dec 2026</p>
+        <h3>Why latency didn't warn me before LoadLab collapsed</h3>
+        <p>p95 was the same at 40 requests a second as at 10. At 50 it was 11.5 seconds. What to watch instead.</p>
+        <div class="links"><a href="notes-latency-warning.html">Read</a></div>
+      </div>
+    </article>
 
-    </div>
-  </section>
+    <article class="project">
+      <div>
+        <p class="meta">LoadLab · 24 Jun 2026</p>
+        <h3>Fixing a Grafana redirect loop behind an Nginx sub-path</h3>
+        <p>One trailing path in <code>proxy_pass</code> sent Grafana and Nginx round in circles, and the rule that fixes it.</p>
+        <div class="links"><a href="notes-grafana-subpath.html">Read</a></div>
+      </div>
+    </article>
 
-
-  <div class="section-divider">
-    <div class="section-label">Notes</div>
-  </div>
-
-  <section class="projects-section">
-    <div class="projects-grid earlier">
-
-      <article class="project-card">
-        <div class="card-body">
-          <div class="card-meta"><span>LoadLab · 23 Dec 2026</span></div>
-          <h2>Why latency didn't warn me before LoadLab collapsed</h2>
-          <p>p95 was the same at 40 requests a second as at 10. At 50 it was 11.5 seconds. What to watch instead.</p>
-        </div>
-        <div class="card-actions">
-          <a href="notes-latency-warning.html" class="card-link">Read <span class="link-arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="card-body">
-          <div class="card-meta"><span>LoadLab · 24 Jun 2026</span></div>
-          <h2>Fixing a Grafana redirect loop behind an Nginx sub-path</h2>
-          <p>One trailing path in <code>proxy_pass</code> sent Grafana and Nginx round in circles, and the rule that fixes it.</p>
-        </div>
-        <div class="card-actions">
-          <a href="notes-grafana-subpath.html" class="card-link">Read <span class="link-arrow">→</span></a>
-        </div>
-      </article>
-
-      <article class="project-card">
-        <div class="card-body">
-          <div class="card-meta"><span>StrataField · 30 Sep 2026</span></div>
-          <h2>134 MB to 6.4 MB: moving from Electron to Tauri</h2>
-          <p>What made the old installer so big, what moved into Rust, and how existing data came along untouched.</p>
-        </div>
-        <div class="card-actions">
-          <a href="notes-tauri-installer.html" class="card-link">Read <span class="link-arrow">→</span></a>
-        </div>
-      </article>
-
-    </div>
-  </section>
+    <article class="project">
+      <div>
+        <p class="meta">StrataField · 30 Sep 2026</p>
+        <h3>134 MB to 6.4 MB: moving from Electron to Tauri</h3>
+        <p>What made the old installer so big, what moved into Rust, and how existing data came along untouched.</p>
+        <div class="links"><a href="notes-tauri-installer.html">Read</a></div>
+      </div>
+    </article>
 
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <p>All works © Mehul Srivastava</p>
-    <a class="ci-badge" href="https://github.com/Mehulsri07/Portfolio-Moon/actions/workflows/site-checks.yml" target="_blank" rel="noopener"><img src="https://github.com/Mehulsri07/Portfolio-Moon/actions/workflows/site-checks.yml/badge.svg?branch=main" alt="Site checks: links and Lighthouse audits on every push" height="20" loading="lazy"></a>
+  <footer class="foot">
+    <p>I'm looking for a DevOps or SRE role from 2027.</p>
+    <div class="links"><a href="mailto:meulsri.0701@gmail.com">meulsri.0701@gmail.com</a><a href="https://www.linkedin.com/in/mehul-sri/">LinkedIn</a><a href="https://github.com/Mehulsri07">GitHub</a><a href="../index.html">Back to the surface</a></div>
+    <small>© Mehul Srivastava</small>
   </footer>
 
   <script>
-    // ── Scroll Reveal Animation ──
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
-
-    document.querySelectorAll('.project-card').forEach((card, i) => {
-      card.style.opacity = '0';
-      card.style.transform = 'translateY(20px)';
-      card.style.transition = `opacity 0.6s ${0.06 * i}s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s ${0.06 * i}s cubic-bezier(0.16, 1, 0.3, 1)`;
-      observer.observe(card);
-    });
-
-    // ── Expandable Details ──
-    document.querySelectorAll('.btn-toggle-details').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const details = btn.closest('.project-card').querySelector('.project-details');
-        const open = details.classList.toggle('expanded');
-        btn.setAttribute('aria-expanded', String(open));
-        // Screenshots stay unloaded until someone actually opens Details
-        if (open) {
-          details.querySelectorAll('img[data-src]').forEach(img => {
-            img.src = img.dataset.src;
-            img.removeAttribute('data-src');
-          });
-        }
-      });
-    });
-
+    // A link to one project (#intelliops) opens its details
+    const target = location.hash && document.querySelector(location.hash + ' details');
+    if (target) target.open = true;
   </script>
 
   <script src="../js/releases.js?v=1" defer></script>
-  <script src="../js/menu.js?v=2"></script>
-  <script type="module">import { initTransitions } from "../js/transitions.js?v=4"; initTransitions();</script>
 </body>
 
 </html>

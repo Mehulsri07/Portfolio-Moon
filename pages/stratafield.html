@@ -12,38 +12,27 @@
   <meta property="og:description" content="An offline borewell record keeper in daily use, rebuilt from Electron to Tauri and shipped with signed auto-updates.">
   <meta property="og:image" content="https://mehulsri07.github.io/Portfolio-Moon/Images/projects/stratafield-home.webp">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Fonts load without blocking first paint; text shows in a fallback face for a moment -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&family=Space+Mono&display=swap" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,400&family=Inter:wght@300;400;500&family=Space+Mono&display=swap"></noscript>
-  <link rel="stylesheet" href="../css/pages.css?v=9" />
-  <link rel="stylesheet" href="../css/article.css?v=1" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&display=swap">
+  <link rel="stylesheet" href="../css/pages.css?v=10">
 </head>
 
-<body>
+<body class="clay">
 
-  <div class="page-moon-wrap" aria-hidden="true"><img src="../assets/moon-disc.webp" alt="" class="page-moon" width="640" height="640" decoding="async"></div>
 
-  <nav class="nav" id="nav">
-    <a href="../index.html" class="back">
-      <span class="back-arrow">←</span> Mehul Srivastava
-    </a>
-    <div class="nav-links">
-      <a href="coding.html" class="nav-link active">Projects</a>
-      <a href="creativity.html" class="nav-link">Photography</a>
-      <a href="../index.html#about" class="nav-link">About</a>
-      <a href="../index.html#contact" class="nav-link">Contact</a>
-      <a href="../Mehul_Resume_.pdf" download class="nav-link">Resume</a>
-    </div>
-    <button class="hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-menu"><span></span><span></span><span></span></button>
-  </nav>
-  <div class="mobile-menu" id="mobile-menu">
-    <a href="coding.html">Projects</a><a href="creativity.html">Photography</a>
-    <a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a>
-    <a href="../Mehul_Resume_.pdf" download>Resume</a><a href="../index.html">Home</a>
-  </div>
-
-  <main class="article">
+  <header class="band">
+    <nav class="top" aria-label="Main">
+      <a class="name" href="../index.html">Mehul Srivastava</a>
+      <div>
+        <a href="coding.html">Projects</a>
+        <a href="creativity.html">Photos</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../Mehul_Resume_.pdf" download>Resume</a>
+      </div>
+    </nav>
+    <div class="head">
     <p class="article-kind">Case study</p>
     <h1>StrataField</h1>
     <p class="dek">An offline borewell record keeper for my family's drilling business, rebuilt from Electron to Tauri and shipped with signed automatic updates.</p>
@@ -54,6 +43,11 @@
       <a href="https://github.com/Mehulsri07/StrataField/releases/latest" target="_blank" rel="noopener">Download</a>
       <a href="https://github.com/Mehulsri07/StrataField" target="_blank" rel="noopener">Source</a>
     </div>
+    </div>
+    <svg class="edge" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34Q90 4 190 26T400 30T610 22T820 36T1010 20T1200 30V60H0Z"/></svg>
+  </header>
+
+  <main class="article">
 
     <figure>
       <a href="../Images/projects/stratafield-home.webp" target="_blank" rel="noopener">
@@ -113,12 +107,12 @@
     </div>
   </main>
 
-  <footer class="footer">
-    <p>All works © Mehul Srivastava</p>
+  <footer class="foot">
+    <p>I'm looking for a DevOps or SRE role from 2027.</p>
+    <div class="links"><a href="mailto:meulsri.0701@gmail.com">meulsri.0701@gmail.com</a><a href="https://www.linkedin.com/in/mehul-sri/">LinkedIn</a><a href="https://github.com/Mehulsri07">GitHub</a><a href="../index.html">Back to the surface</a></div>
+    <small>© Mehul Srivastava</small>
   </footer>
-  <script src="../js/menu.js?v=2"></script>
   <script src="../js/releases.js?v=1" defer></script>
-  <script type="module">import { initTransitions } from "../js/transitions.js?v=4"; initTransitions();</script>
 </body>
 
 </html>
