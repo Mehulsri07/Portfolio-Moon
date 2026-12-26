@@ -77,7 +77,7 @@
     \href{https://mehulsri07.github.io/Portfolio-Moon/}{\underline{mehulsri07.github.io/Portfolio-Moon}}
 \end{center}
 
-\small{Final-year CS (AI/ML) student targeting DevOps and SRE roles. I build and run CI/CD pipelines, containerised stacks on AWS and Prometheus/Grafana monitoring, and maintain a desktop app with 17 tagged releases that a drilling business uses every day.}
+\small{Final-year CS (AI/ML) student targeting DevOps and SRE roles. I build and run CI/CD pipelines, containerised stacks on AWS and Prometheus/Grafana monitoring, and maintain a Windows desktop app, now at 16 releases, built for my family's drilling business.}
 
 %-----------EDUCATION-----------
 \section{Education}
@@ -99,7 +99,7 @@
     \small{\item{
      \textbf{Languages}{: Python, Go, TypeScript, SQL, Bash, Rust (Tauri backend)} \\
      \textbf{Cloud}{: AWS (EC2, Systems Manager)} \\
-     \textbf{DevOps}{: Docker, Docker Compose, Kubernetes (kind, kubectl), Helm, GitHub Actions, GHCR, Nginx, Linux (Ubuntu)} \\
+     \textbf{DevOps}{: Git, Docker, Docker Compose, Kubernetes (kind, kubectl), Helm, GitHub Actions, GHCR, Nginx, Linux (Ubuntu)} \\
      \textbf{Observability \& Testing}{: Prometheus, Grafana, Node Exporter, k6, pytest} \\
      \textbf{Frameworks \& Data}{: React, Tauri, SQLite, PostgreSQL, Kafka, TensorFlow/Keras, Leaflet, Google Earth Engine}
     }}
@@ -112,7 +112,7 @@
     \resumeProjectHeading
       {\textbf{\href{https://github.com/Mehulsri07/StrataField}{StrataField}} -- Offline-First Desktop App for Borewell Data $|$ \emph{Tauri 2, Rust, React, TypeScript, SQLite}}{Released v1.0.15}
       \resumeItemListStart
-        \resumeItem{Built and shipped a Windows desktop app that a drilling business uses daily to record \textbf{$\sim$500 borewells across 10 years} (soil layers, pipes, water levels, site photos), with an offline city map of water depths and geological cross-sections.}
+        \resumeItem{Built and shipped a Windows desktop app for my family's drilling business to replace paper and Excel borewell logs (soil layers, pipes, water levels, site photos), with an offline city map and geological cross-sections. \textbf{84 borewell logs} imported so far from a 10-year archive of about 500.}
         \resumeItem{Rebuilt the original Electron app on Tauri 2, cutting the installer from \textbf{134 MB to under 7 MB}, and replaced sql.js with native SQLite (schema migrations, edit history, recycle bin, daily backups) that imports the old app's data automatically.}
         \resumeItem{Set up GitHub Actions CI (typecheck, lint, unit tests, Windows end-to-end test, clean-machine installer test); tagged releases publish \textbf{signed builds} that installed copies auto-update from.}
       \resumeItemListEnd
@@ -120,8 +120,8 @@
     \resumeProjectHeading
       {\textbf{\href{https://github.com/Mehulsri07/LoadLab}{LoadLab}} -- Load-Testing \& Observability Sandbox $|$ \emph{Go, Docker Compose, Nginx, Prometheus, Grafana, k6}}{AWS EC2}
       \resumeItemListStart
-        \resumeItem{Deployed a Docker Compose stack on EC2: Nginx in front of a Go backend with deliberately CPU- and memory-heavy routes, scraped by Prometheus with Node Exporter and shown on provisioned Grafana dashboards (p50/p95/p99 by route).}
-        \resumeItem{Step-loaded the backend (capped at 1 vCPU / 512 MiB) with k6: throughput plateaued at \textbf{$\sim$3 req/s} and p95 latency rose from \textbf{0.2 s at 1 VU to 2.7 s at 8 VUs and 17.9 s at 32 VUs} as CPU pegged at 100\%, while memory peaked at 131 MiB, so CPU saturates first; fixed a Grafana redirect loop caused by Nginx stripping the sub-path in \texttt{proxy\_pass}.}
+        \resumeItem{Deployed a Docker Compose stack on EC2: Nginx in front of a Go backend with deliberately CPU- and memory-heavy routes, scraped by Prometheus with Node Exporter and shown on a provisioned Grafana dashboard (p50/p95/p99 latency, p95 by route); fixed a Grafana redirect loop caused by Nginx stripping the sub-path in \texttt{proxy\_pass}.}
+        \resumeItem{Measured capacity locally with k6: one container limited to 1 CPU / 128 MiB held p95 latency under 200 ms up to \textbf{40 req/s}; at 50 req/s it ran out of CPU and p95 jumped from \textbf{54 ms to 11.5 s}. Raw results are in the repo.}
       \resumeItemListEnd
 
     \resumeProjectHeading
